@@ -70,9 +70,11 @@ button{cursor:pointer}
   background:#fff;padding:9px 12px;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:13px;margin-top:20px}
 .kpi{background:linear-gradient(160deg,var(--basalt2),#2b2111);color:var(--stone);border:1px solid #4a3a1e;
-  border-top:4px solid var(--brass);border-radius:16px;padding:15px;min-width:0;box-shadow:var(--shadow)}
+  border-top:4px solid var(--brass);border-radius:16px;padding:15px;min-width:0;box-shadow:var(--shadow);
+  container-type:inline-size}
 .kpi .t{color:#d8c9a8;font-size:.92rem;font-weight:700}
-.kpi .v{font-size:clamp(20px,2.5vw,28px);font-weight:900;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:clamp(18px,2vw,25px);font-size:clamp(16px,10.5cqi,25px);font-weight:900;line-height:1.35;
+  letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kpi .n{color:#cbbd9c;font-size:.88rem}
 .kpi.good{border-top-color:#7fae62}.kpi.warn{border-top-color:#d99a3d}.kpi.bad{border-top-color:#c65a43}
 .checks{display:flex;flex-wrap:wrap;gap:9px}
