@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build construction-job-costing.xlsx — مِعمار MI'MAR (SAMPLE data only).
+"""Build construction-job-costing.xlsx — معمار MI'MAR v3 (2026-12-27, SAMPLE data).
 
 Reads sample-data.csv beside this script (the same unified CSV the web app
-exports/imports) and writes a 7-sheet Arabic RTL workbook:
+exports/imports) and writes an 9-sheet Arabic RTL workbook:
 yellow = input, blue = live formula. No macros, no external links.
 
 Usage: python3 build_workbook.py [output.xlsx]
@@ -137,6 +137,8 @@ def build(out_path):
         ("الصفوف الاحتياطية", "كل شيت إدخال فيه صفوف فارغة مهيأة بالمعادلات؛ املأ الأصفر فقط وستتحرك المؤشرات. لا تكتب فوق الأزرق."),
         ("فترة جديدة", "انسخ الملف، ثم امسح قيم الخلايا الصفراء فقط في شيتات الإدخال وابدأ من جديد — المعادلات تبقى."),
         ("حدود النموذج", "مشروع محفظة/تعلم ببيانات خيالية موسومة SAMPLE. لا يقدم استشارة قانونية أو تعاقدية، ولا يغني عن مراجعة مختصة قبل أي قرار."),
+        ("الاصدار v3 2026-12-27", "جدول قيم من بنود المقايسة بمواد مخزنة بالموقع ورصيد للانتهاء وفرق عن اجمالي العقد، وفحص محصل ومستحق واحتفاظ لكل مشروع في شيت جدول-القيم-وفحص. المواد المخزنة لا تضاف للمكتسب المركب."),
+        ("الاصدار v2 2026-12-27", "دورة مستخلص مسودة الى مقدم الى معتمد الى مصدق الى مدفوع (المسودة والمقدم لا يدخلان المفوتر)، اوامر تغيير معتمدة، احتفاظ مفرج عنه، جدول استرداد مقدم، وقفل شهر في تطبيق الويب. الويب يبدأ فارغا وSAMPLE اختياري معلن."),
         ("المعدّ", "أحمد عزت أحمد — محاسب. العرض التجريبي: https://ahmedezzat72.github.io/construction-job-costing/"),
     ]
     r = 4
@@ -157,12 +159,13 @@ def build(out_path):
              "رصيد دفعة مقدمة", "صافي مستخلصات", "محصّل", "ذمة مستخلصات",
              "ملتزم به", "تكلفة فعلية", "التزام متبقٍ", "نهائية متوقعة",
              "إيراد مكتسب (الافتراض)", "WIP / فوترة ناقصة", "فوترة زائدة",
-             "هامش مكتسب", "هامش متوقع نهائي", "هامش متوقع %"]
+             "هامش مكتسب", "هامش متوقع نهائي", "هامش متوقع %",
+             "اوامر تغيير معتمدة", "احتفاظ مفرج عنه", "اجمالي العقد", "احتفاظ محتجز صافي"]
     P_FIRST, P_LAST = 5, 20  # 16 rows
     ws = wb.create_sheet("مشاريع-عقود")
     setup(ws, "المشاريع والعقود — SAMPLE",
           "أصفر: عقد واحتفاظ ومقدم وETC · أزرق: مجاميع حية من المقايسة والمستخلصات والتكاليف",
-          [13, 26, 18, 20, 11, 16, 13, 13, 12, 17, 16] + [16] * 21)
+          [13, 26, 18, 20, 11, 16, 13, 13, 12, 17, 16] + [16] * 25)
     header(ws, 4, P_HDR)
     dv = DataValidation(type="list", formula1='"جارٍ,مكتمل,متوقف"', allow_blank=True)
     ws.add_data_validation(dv)
@@ -186,32 +189,36 @@ def build(out_path):
             13: f"SUMIFS('مقايسة-BOQ'!$I$5:$I$44,'مقايسة-BOQ'!$A$5:$A$44,$A{i})",
             14: f"SUMIFS('مقايسة-BOQ'!$K$5:$K$44,'مقايسة-BOQ'!$A$5:$A$44,$A{i})",
             15: f"IF($L{i}=0,0,$N{i}/$L{i})",
-            16: f"SUMIFS(مستخلصات!$D$5:$D$36,مستخلصات!$A$5:$A$36,$A{i})",
-            17: f"SUMIFS(مستخلصات!$F$5:$F$36,مستخلصات!$A$5:$A$36,$A{i})",
-            18: f"SUMIFS(مستخلصات!$G$5:$G$36,مستخلصات!$A$5:$A$36,$A{i})",
+            16: f"SUMIFS(مستخلصات!$D$5:$D$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")",
+            17: f"SUMIFS(مستخلصات!$F$5:$F$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")",
+            18: f"SUMIFS(مستخلصات!$G$5:$G$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")",
             19: f"$J{i}-$R{i}",
-            20: f"SUMIFS(مستخلصات!$I$5:$I$36,مستخلصات!$A$5:$A$36,$A{i})",
-            21: f"SUMIFS(مستخلصات!$J$5:$J$36,مستخلصات!$A$5:$A$36,$A{i})",
+            20: f"SUMIFS(مستخلصات!$I$5:$I$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")",
+            21: f"SUMIFS(مستخلصات!$J$5:$J$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")",
             22: f"$T{i}-$U{i}",
             23: f"SUMIFS('تكاليف-التزامات'!$F$5:$F$64,'تكاليف-التزامات'!$A$5:$A$64,$A{i})",
             24: f"SUMIFS('تكاليف-التزامات'!$G$5:$G$64,'تكاليف-التزامات'!$A$5:$A$64,$A{i})",
             25: f"MAX($W{i}-$X{i},0)",
             26: f"$X{i}+$K{i}",
-            27: (f"MIN($F{i},IF('لوحة-مؤشرات'!$B$3=\"تكلفة إلى تكلفة\","
-                 f"IF($Z{i}=0,0,$F{i}*MIN(1,$X{i}/$Z{i})),"
+            27: (f"MIN($AI{i},IF('لوحة-مؤشرات'!$B$3=\"تكلفة إلى تكلفة\","
+                 f"IF($Z{i}=0,0,$AI{i}*MIN(1,$X{i}/$Z{i})),"
                  f"IF('لوحة-مؤشرات'!$B$3=\"مستخلصات معتمدة\",$P{i},$N{i})))"),
             28: f"MAX($AA{i}-$P{i},0)",
             29: f"MAX($P{i}-$AA{i},0)",
             30: f"$AA{i}-$X{i}",
-            31: f"$F{i}-$Z{i}",
-            32: f"IF($F{i}=0,0,$AE{i}/$F{i})",
+            31: f"$AI{i}-$Z{i}",
+            32: f"IF($AI{i}=0,0,$AE{i}/$AI{i})",
         }
         for col, formula in F.items():
             put(ws, i, col, guard("A", i, formula), "f", PCT if col in (15, 32) else MONEY)
+        put(ws, i, 33, fnum(p.get("variations")) if p else None, "in", MONEY)
+        put(ws, i, 34, fnum(p.get("retention_released")) if p else None, "in", MONEY)
+        put(ws, i, 35, guard("A", i, f"$F{i}+$AG{i}"), "f", MONEY)
+        put(ws, i, 36, guard("A", i, f"$Q{i}-$AH{i}"), "f", MONEY)
     tot = P_LAST + 1
     put(ws, tot, 1, "الإجمالي", "f")
     ws.cell(row=tot, column=1).font = BOLD
-    for col in list(range(6, 33)):
+    for col in list(range(6, 37)):
         if col in (7, 8, 9, 15, 32):
             put(ws, tot, col, None, "f")
             continue
@@ -229,10 +236,10 @@ def build(out_path):
     ws = wb.create_sheet("مقايسة-BOQ")
     setup(ws, "المقايسة BOQ وموازنة التكلفة — SAMPLE",
           "قيمة البند = كمية × سعر عقد · موازنة = كمية × تكلفة وحدة مخططة · مكتسب = قيمة × إنجاز%",
-          [14, 12, 34, 12, 14, 16, 17, 17, 17, 12, 17])
+          [14, 12, 34, 12, 14, 16, 17, 17, 17, 12, 17, 17, 17])
     header(ws, 4, ["كود المشروع", "كود البند", "وصف البند", "الوحدة", "الكمية",
                    "سعر عقد الوحدة", "قيمة البند", "تكلفة وحدة مخططة",
-                   "موازنة تكلفة البند", "نسبة الإنجاز", "مكتسب البند"])
+                   "موازنة تكلفة البند", "نسبة الإنجاز", "مكتسب البند", "مواد مخزنة بالموقع", "رصيد للانتهاء"])
     dv_pct = DataValidation(type="decimal", operator="between", formula1="0", formula2="1",
                             allow_blank=True, showErrorMessage=True,
                             errorTitle="نسبة الإنجاز", error="أدخل نسبة بين 0% و100%.")
@@ -242,17 +249,19 @@ def build(out_path):
         b = data["boq"][i - B_FIRST] if i - B_FIRST < len(data["boq"]) else None
         vals = [code_by_id.get(b["project_id"], ""), b["code"], b["description"], b["unit"],
                 fnum(b["qty"]), fnum(b["rate"]), None, fnum(b["cost_rate"]), None,
-                fnum(b["pct_complete"]) / 100, None] if b else [None] * 11
+                fnum(b["pct_complete"]) / 100, None,
+                fnum(b.get("stored_materials")), None] if b else [None] * 13
         for col, v in enumerate(vals, 1):
-            if col in (7, 9, 11):
-                formula = {7: f"$E{i}*$F{i}", 9: f"$E{i}*$H{i}", 11: f"$G{i}*$J{i}"}[col]
+            if col in (7, 9, 11, 13):
+                formula = {7: f"$E{i}*$F{i}", 9: f"$E{i}*$H{i}", 11: f"$G{i}*$J{i}",
+                           13: f"$G{i}-$K{i}"}[col]
                 put(ws, i, col, guard("A", i, formula), "f", MONEY)
             else:
-                fmt = PCT if col == 10 else (MONEY0 if col in (5, 6, 8) else None)
+                fmt = PCT if col == 10 else (MONEY if col == 12 else (MONEY0 if col in (5, 6, 8) else None))
                 put(ws, i, col, v, "in", fmt)
     tot = B_LAST + 1
     put(ws, tot, 1, "الإجمالي", "f")
-    for col in (7, 9, 11):
+    for col in (7, 9, 11, 12, 13):
         L = get_column_letter(col)
         put(ws, tot, col, f"=SUM({L}{B_FIRST}:{L}{B_LAST})", "f", MONEY)
 
@@ -261,11 +270,14 @@ def build(out_path):
     ws = wb.create_sheet("مستخلصات")
     setup(ws, "المستخلصات — شهادات تقدم الأعمال SAMPLE",
           "احتفاظ = إجمالي × نسبة المشروع · صافي = إجمالي − احتفاظ − استرداد مقدم − خصومات · ذمة = صافي − محصّل",
-          [14, 20, 13, 17, 12, 16, 16, 14, 17, 17, 17, 13, 12, 14, 16])
+          [14, 20, 13, 17, 12, 16, 16, 14, 17, 17, 17, 13, 12, 14, 16, 14])
     header(ws, 4, ["كود المشروع", "المستخلص", "التاريخ", "الإجمالي", "نسبة الاحتفاظ",
                    "الاحتفاظ", "استرداد دفعة مقدمة", "خصومات أخرى", "الصافي المستحق",
                    "المحصّل", "الذمة", "تاريخ الاستحقاق", "أيام التأخير",
-                   "فئة العمر", "استرداد متوقع إرشادي"])
+                   "فئة العمر", "استرداد متوقع إرشادي", "حالة المستخلص"])
+    dv_status = DataValidation(type="list", formula1='"مسودة,مقدم,معتمد,مصدق,مدفوع"', allow_blank=True)
+    ws.add_data_validation(dv_status)
+    dv_status.add(f"P{C_FIRST}:P{C_LAST}")
     for i in range(C_FIRST, C_LAST + 1):
         c = data["certificate"][i - C_FIRST] if i - C_FIRST < len(data["certificate"]) else None
         inputs = {1: code_by_id.get(c["project_id"], "") if c else None,
@@ -274,8 +286,9 @@ def build(out_path):
                   7: fnum(c["advance_recovery"]) if c else None,
                   8: fnum(c["deductions"]) if c else None,
                   10: fnum(c["collected"]) if c else None,
-                  12: pdate(c["due_date"]) if c else None}
-        for col in range(1, 16):
+                  12: pdate(c["due_date"]) if c else None,
+                  16: (c.get("cert_status") or "مصدق") if c else None}
+        for col in range(1, 17):
             if col in inputs:
                 fmt = DATEFMT if col in (3, 12) else (MONEY if col in (4, 7, 8, 10) else None)
                 put(ws, i, col, inputs[col], "in", fmt)
@@ -344,7 +357,7 @@ def build(out_path):
     put(ws, 4, 2, date(2026, 12, 26), "in", DATEFMT)
     P = "'مشاريع-عقود'"
     kpis = [
-        ("قيمة العقود", f"=SUM({P}!F5:F20)"),
+        ("قيمة العقود واوامر التغيير", f"=SUM({P}!AI5:AI20)"),
         ("قيمة المقايسات BOQ", f"=SUM({P}!L5:L20)"),
         ("موازنة تكلفة المقايسات", f"=SUM({P}!M5:M20)"),
         ("إيراد مكتسب (الافتراض الحالي)", f"=SUM({P}!AA5:AA20)"),
@@ -354,7 +367,7 @@ def build(out_path):
         ("صافي مستخلصات مستحق", f"=SUM({P}!T5:T20)"),
         ("محصّل من المستخلصات", f"=SUM({P}!U5:U20)"),
         ("ذمم مستخلصات", f"=SUM({P}!V5:V20)"),
-        ("احتفاظات محتجزة", f"=SUM({P}!Q5:Q20)"),
+        ("احتفاظات محتجزة صافي", f"=SUM({P}!AJ5:AJ20)"),
         ("دفعات مقدمة مستلمة", f"=SUM({P}!J5:J20)"),
         ("مقدم مسترد عبر المستخلصات", f"=SUM({P}!R5:R20)"),
         ("رصيد دفعات مقدمة", f"=SUM({P}!S5:S20)"),
@@ -384,7 +397,15 @@ def build(out_path):
         ("نهائية متوقعة − فعلية − ETC",
          f"=SUM({P}!Z5:Z20)-SUM({P}!X5:X20)-SUM({P}!K5:K20)"),
         ("ذمم مشاريع − ذمم مستخلصات",
-         f"=SUM({P}!V5:V20)-SUM(مستخلصات!K5:K36)"),
+         f"=SUM({P}!V5:V20)-SUMIFS(مستخلصات!K5:K36,مستخلصات!P5:P36,\"<>مسودة\",مستخلصات!P5:P36,\"<>مقدم\")"),
+        ("احتفاظ: اجمالي − مفرج عنه − محتجز صافي",
+         f"=SUM({P}!Q5:Q20)-SUM({P}!AH5:AH20)-SUM({P}!AJ5:AJ20)"),
+        ("عقد: اصلي + اوامر تغيير − اجمالي",
+         f"=SUM({P}!F5:F20)+SUM({P}!AG5:AG20)-SUM({P}!AI5:AI20)"),
+        ("فحص التحصيل: مفوتر − محصل − مستحق − احتفاظ اجمالي − استرداد − خصومات",
+         f"=SUM({P}!P5:P20)-SUM({P}!U5:U20)-SUM({P}!V5:V20)-SUM({P}!Q5:Q20)-SUM({P}!R5:R20)-SUMIFS(مستخلصات!H5:H36,مستخلصات!P5:P36,\"<>مسودة\",مستخلصات!P5:P36,\"<>مقدم\")"),
+        ("جدول القيم: مجدول − مكتسب مقايسة − رصيد للانتهاء",
+         "=SUM('مقايسة-BOQ'!G5:G44)-SUM('مقايسة-BOQ'!K5:K44)-SUM('مقايسة-BOQ'!M5:M44)"),
     ]
     for j, (label, formula) in enumerate(checks):
         put(ws, r0 + j, 3, label, "f")
@@ -457,6 +478,70 @@ def build(out_path):
     ws.conditional_formatting.add("E23",
         CellIsRule(operator="notBetween", formula=["-0.005", "0.005"],
                    fill=PatternFill("solid", fgColor="F8CBAD"), font=Font(color="7C2716", bold=True)))
+
+    # ---------- 8) جدول-استرداد-المقدم ----------
+    ws = wb.create_sheet("جدول-استرداد-المقدم")
+    setup(ws, "جدول استرداد الدفعة المقدمة — SAMPLE",
+          "المسودة والمقدم لا يستردان قبل الاعتماد · التراكمي داخل كل مشروع بالترتيب المسجل",
+          [14, 20, 13, 14, 17, 16, 16, 16, 16])
+    header(ws, 4, ["كود المشروع", "المستخلص", "التاريخ", "الحالة", "الاجمالي",
+                   "استرداد فعلي", "استرداد متوقع", "تراكمي مسترد", "رصيد المقدم"])
+    for i in range(5, 37):
+        put(ws, i, 1, f"=IF(مستخلصات!A{i}=\"\",\"\",مستخلصات!A{i})", "f")
+        put(ws, i, 2, guard("A", i, f"مستخلصات!B{i}"), "f")
+        put(ws, i, 3, guard("A", i, f"مستخلصات!C{i}"), "f", DATEFMT)
+        put(ws, i, 4, guard("A", i, f"مستخلصات!P{i}"), "f")
+        put(ws, i, 5, guard("A", i, f"مستخلصات!D{i}"), "f", MONEY)
+        put(ws, i, 6, guard("A", i, f'IF(OR($D{i}="مسودة",$D{i}="مقدم"),0,مستخلصات!G{i})'), "f", MONEY)
+        put(ws, i, 7, guard("A", i, f"مستخلصات!O{i}"), "f", MONEY)
+        if i == 5:
+            cum = f"$F{i}"
+        else:
+            cum = f'IF($A{i}<>$A{i-1},$F{i},$H{i-1}+$F{i})'
+        put(ws, i, 8, guard("A", i, cum), "f", MONEY)
+        put(ws, i, 9, guard("A", i,
+            f"IFERROR(INDEX('مشاريع-عقود'!$J$5:$J$20,MATCH($A{i},'مشاريع-عقود'!$A$5:$A$20,0))-$H{i},0)"),
+            "f", MONEY)
+
+    # ---------- 9) جدول-القيم-وفحص ----------
+    ws = wb.create_sheet("جدول-القيم-وفحص")
+    setup(ws, "جدول القيم وفحص محصل ومستحق واحتفاظ — SAMPLE",
+          "مجدول من بنود المقايسة · مواد مخزنة منفصلة عن المكتسب · مفوتر يساوي محصل ومستحق واحتفاظ واسترداد وخصومات",
+          [14, 26, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17])
+    header(ws, 4, ["كود المشروع", "اسم المشروع", "مجدول جدول القيم", "اجمالي العقد",
+                   "فرق الجدول عن العقد", "مكتسب مقايسة", "مواد مخزنة بالموقع",
+                   "رصيد للانتهاء", "مفوتر معتمد", "محصل", "مستحق",
+                   "احتفاظ اجمالي", "محتجز صافي", "فرق فحص التحصيل"])
+    for i in range(5, 21):
+        put(ws, i, 1, f"=IF({P}!A{i}=\"\",\"\",{P}!A{i})", "f")
+        put(ws, i, 2, guard("A", i, f"{P}!B{i}"), "f")
+        F = {3: f"{P}!L{i}", 4: f"{P}!AI{i}", 5: f"$C{i}-$D{i}", 6: f"{P}!N{i}",
+             7: f"SUMIFS('مقايسة-BOQ'!$L$5:$L$44,'مقايسة-BOQ'!$A$5:$A$44,$A{i})",
+             8: f"$C{i}-$F{i}", 9: f"{P}!P{i}", 10: f"{P}!U{i}", 11: f"{P}!V{i}",
+             12: f"{P}!Q{i}", 13: f"{P}!AJ{i}",
+             14: f"$I{i}-$J{i}-$K{i}-$L{i}-{P}!R{i}-SUMIFS(مستخلصات!$H$5:$H$36,مستخلصات!$A$5:$A$36,$A{i},مستخلصات!$P$5:$P$36,\"<>مسودة\",مستخلصات!$P$5:$P$36,\"<>مقدم\")"}
+        for col, formula in F.items():
+            put(ws, i, col, guard("A", i, formula), "f", MONEY)
+    tot = 21
+    put(ws, tot, 1, "الإجمالي", "f")
+    for col in range(3, 15):
+        L = get_column_letter(col)
+        put(ws, tot, col, f"=SUM({L}5:{L}20)", "f", MONEY)
+    ws.conditional_formatting.add("N5:N21",
+        CellIsRule(operator="notBetween", formula=["-0.005", "0.005"],
+                   fill=PatternFill("solid", fgColor="F8CBAD"), font=Font(color="7C2716", bold=True)))
+    ws.conditional_formatting.add("E5:E20",
+        CellIsRule(operator="notBetween", formula=["-0.005", "0.005"],
+                   fill=PatternFill("solid", fgColor="FFF2CC")))
+    header(ws, 23, ["كود المشروع", "بند جدول القيم", "قيمة مجدولة", "انجاز",
+                    "مكتسب", "مواد مخزنة", "رصيد للانتهاء"])
+    for j in range(40):
+        i = 24 + j; b = 5 + j
+        put(ws, i, 1, f"=IF('مقايسة-BOQ'!A{b}=\"\",\"\",'مقايسة-BOQ'!A{b})", "f")
+        put(ws, i, 2, guard("A", i, f"'مقايسة-BOQ'!B{b}&\" \"&'مقايسة-BOQ'!C{b}"), "f")
+        for col, bcol in [(3, "G"), (5, "K"), (6, "L"), (7, "M")]:
+            put(ws, i, col, guard("A", i, f"'مقايسة-BOQ'!{bcol}{b}"), "f", MONEY)
+        put(ws, i, 4, guard("A", i, f"'مقايسة-BOQ'!J{b}"), "f", PCT)
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"
     wb.properties.title = "مِعمار MI'MAR — Construction Job Costing (SAMPLE)"

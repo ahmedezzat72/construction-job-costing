@@ -171,6 +171,98 @@ approx(rf.totals.advanceBalance, t.advanceBalance, 'sample csv advance balance')
 approx(rf.totals.forecastMargin, t.forecastMargin, 'sample csv forecast margin');
 rf.checks.forEach(c => approx(c.diff, 0, 'sample csv zero check'));
 
+
+// --- v2: empty, migration, lifecycle pipeline ---
+assert.strictEqual(m.emptyState().projects.length, 0);
+assert.strictEqual(m.emptyState().mode, 'empty');
+const legacy = JSON.parse(JSON.stringify(seed));
+delete legacy.mode; legacy.projects.forEach(x=>{delete x.variations;delete x.retentionReleased;});
+legacy.certs.forEach(c=>delete c.status);
+const mig = m.normalizeState(legacy);
+assert.strictEqual(mig.mode, 'sample');
+assert.strictEqual(mig.certs[0].status, 'مصدق');
+approx(m.computeAll(mig,'boq',today).totals.billed, t.billed, 'migration preserves billed');
+const pipe = JSON.parse(JSON.stringify(seed));
+pipe.certs[0].status='مسودة'; pipe.certs[0].collected=0;
+pipe.certs[1].status='مقدم'; pipe.certs[1].collected=0;
+const rp = m.computeAll(pipe,'boq',today);
+approx(rp.totals.pipelineGross, 14300000, 'pipeline gross');
+approx(rp.totals.billed, t.billed-14300000, 'pipeline excluded from billed');
+rp.checks.forEach(c=>approx(c.diff,0,'pipeline zero check'));
+assert.strictEqual(m.canTransition('مسودة','معتمد'), true);
+assert.strictEqual(m.canTransition('مصدق','مقدم'), false);
+const vr = JSON.parse(JSON.stringify(seed));
+vr.projects[0].variations=2000000; vr.projects[0].retentionReleased=100000;
+const rv = m.computeAll(vr,'boq',today);
+approx(rv.totals.contract, t.contract+2000000, 'variations in contract');
+approx(rv.totals.retentionHeld, t.retentionHeld-100000, 'retention released');
+approx(Object.values(rv.totals.retentionAging).reduce((a,b)=>a+b,0), rv.totals.retentionHeld, 'retention aging sum');
+rv.checks.forEach(c=>approx(c.diff,0,'variations zero check'));
+const sched = m.advanceSchedule(seed,'p1');
+assert.strictEqual(sched.length, 3);
+approx(sched[2].cumulative, 2050000, 'advance cumulative p1');
+approx(sched[2].balance, 4800000-2050000, 'advance balance p1');
+const vs = JSON.parse(JSON.stringify(seed));
+assert(m.validateEntity(vs,'projects',{...vs.projects[0],id:'new'},null).length>0,'duplicate project code');
+assert(m.validateEntity(vs,'projects',{...vs.projects[0],id:'new',code:'NEW',retentionPct:150},null).length>0,'retention pct');
+assert(m.validateEntity(vs,'certs',{...vs.certs[0],id:'new',code:'مستخلص 99',collected:99999999},null).length>0,'over collection');
+assert(m.validateEntity(vs,'certs',{...vs.certs[0],id:'new',code:'مستخلص 98',advanceRecovery:99999999,collected:0},null).length>0,'advance recovery cap');
+assert(m.validateEntity(vs,'costs',{...vs.costs[0],id:'new',actual:-5},null).length>0,'negative cost');
+const warn = m.certWarnings(vs,{...vs.certs[0],id:'new',code:'مستخلص 97',gross:99999999},null);
+assert(warn.length===1,'cumulative over contract warning');
+const locked = JSON.parse(JSON.stringify(seed)); locked.lockedMonths=[locked.certs[0].date.slice(0,7)];
+assert(m.validateEntity(locked,'certs',{...locked.certs[0]},locked.certs[0].id).length>0,'month lock blocks cert');
+assert(m.validateEntity(locked,'costs',{...locked.costs[0],date:locked.certs[0].date},locked.costs[0].id).length>0,'month lock blocks cost');
+const imp = m.importSheets([
+ [['كود المشروع','اسم المشروع','العميل','الموقع','الحالة','قيمة العقد','تاريخ البدء','تاريخ الانتهاء','نسبة الاحتفاظ','الدفعة المقدمة','التكلفة المتبقية'],
+  ['PRJ-99','مشروع استيراد','عميل','موقع','جارٍ','1000000','2026-01-01','2027-01-01','5','100000','600000'],
+  ['PRJ-99','مكرر','عميل','موقع','جارٍ','100','2026-01-01','2027-01-01','5','0','0']],
+ [['المشروع','رقم المستخلص','حالة المستخلص','التاريخ','تاريخ الاستحقاق','اجمالي المستخلص','استرداد المقدم','خصومات','المحصل'],
+  ['PRJ-99','مستخلص 1','مصدق','2026-02-01','2026-03-01','400000','40000','0','300000'],
+  ['PRJ-99','مستخلص 2','مسودة','2026-02-15','2026-03-15','50000','0','0','0'],
+  ['PRJ-99','مستخلص 3','مصدق','2026-02-20','2026-03-20','800000','0','0','0']]
+],[],null);
+assert.strictEqual(imp.projects.length,1,'arabic import projects');
+assert.strictEqual(imp.certs.length,3,'arabic import certs');
+assert(imp.errors.some(e=>e.includes('صف 3')),'numbered import error');
+assert(imp.warnings.length>=1,'import cumulative warning');
+const impLegacy = m.importSheets([m.parseCSVRows(csv)],[],null);
+assert.strictEqual(impLegacy.projects.length,6,'legacy import projects');
+assert.strictEqual(impLegacy.certs.length,16,'legacy import certs');
+const bk = m.makeBackup(seed);
+const restored = m.validateBackup(JSON.parse(JSON.stringify(bk)));
+assert.strictEqual(restored.ok,true,'backup ok');
+approx(m.computeAll(restored.state,'boq',today).totals.billed,t.billed,'backup totals');
+assert.strictEqual(m.validateBackup({app:'other',projects:[]}).ok,false,'foreign backup rejected');
+assert.strictEqual(m.validateBackup({app:'construction-job-costing',projects:[{id:'x'}],boq:[],certs:[],costs:[]}).ok,false,'corrupt backup rejected');
+const xml = m.buildExcelXml(seed,'boq',today);
+assert.strictEqual((xml.match(/Worksheet ss:Name/g)||[]).length,10,'excel xml 10 sheets');
+assert(xml.includes('جدول القيم')&&xml.includes('فحص التحصيل'),'excel sov sheets');
+assert(xml.includes('جدول استرداد المقدم'),'excel advance sheet');
+
+
+// --- v3 schedule of values + collected/due/retention check ---
+approx(t.storedMaterials, 250000*5+120000*4, 'stored materials seed');
+approx(t.sovVariance, 0, 'sov equals contract seed');
+approx(t.sovBalanceToFinish, t.boqValue-89330050, 'sov balance seed');
+approx(t.collectCheckDiff, 0, 'collect check seed');
+const sov1=m.scheduleOfValues(seed,'p1');
+approx(sov1.scheduled, byCode['PRJ-01'].boqValue, 'sov p1 scheduled');
+approx(sov1.balanceToFinish, sov1.scheduled-sov1.earned, 'sov p1 balance');
+approx(sov1.variance, sov1.scheduled-sov1.contract, 'sov p1 variance');
+const cc1=m.collectionCheck(seed,'p1');
+approx(cc1.diff,0,'collection check p1');
+approx(cc1.gross, cc1.collected+cc1.due+cc1.retentionTotal+cc1.recovery+cc1.deductions,'collection equation p1');
+seed.projects.forEach(pr=>approx(m.collectionCheck(seed,pr.id).diff,0,'collection check '+pr.code));
+const sovVar=JSON.parse(JSON.stringify(seed)); sovVar.projects[0].variations=1000000;
+approx(m.scheduleOfValues(sovVar,'p1').variance,-1000000,'sov variance after variation');
+assert(m.validateEntity(seed,'boq',{...seed.boq[0],id:'new',code:'NEW',storedMaterials:999999999},null).length>0,'stored cap');
+assert(m.validateEntity(seed,'boq',{...seed.boq[0],id:'new',code:'NEW2',storedMaterials:-1},null).length>0,'stored negative');
+approx(back.boq.reduce((a,b)=>a+(b.storedMaterials||0),0), t.storedMaterials,'csv stored roundtrip');
+approx(rf.totals.storedMaterials, t.storedMaterials,'sample csv stored');
+const impSov=m.importSheets([[['المشروع','كود البند','وصف البند','الوحدة','الكمية','سعر العقد','تكلفة الوحدة','نسبة الانجاز','مواد مخزنة بالموقع'],['PRJ-01','SOV-1','بند جدول قيم','مقطوعية','1','100000','80000','25','10000']]],[],seed);
+assert.strictEqual(impSov.boq.length,1,'sov arabic import');
+approx(impSov.boq[0].storedMaterials,10000,'sov stored import');
 console.log('NODE-OK');
 """
 
@@ -182,7 +274,7 @@ def main():
     print("== JS logic (Node) ==")
     node = shutil.which("node")
     check("node available", bool(node))
-    m = re.search(r"<script>(.*)</script>", html, re.S)
+    m = re.search(r"<script>(.*?)</script>", html, re.S)
     check("inline script found", bool(m))
     with tempfile.TemporaryDirectory() as td:
         js = Path(td) / "app.js"
@@ -211,13 +303,27 @@ def main():
         ("localStorage persistence", "localStorage"),
         ("csv import/export", "toCSV(state)"),
         ("reset SAMPLE", "btnReset"),
+        ("v3 version note", "v3 بتاريخ 2026-12-27"),
+        ("sov section", "tblSov"),
+        ("collect check section", "tblCollectCheck"),
+        ("empty start", "if(!state)state=emptyState()"),
+        ("wipe type confirm", "typed.trim()!=='مسح'"),
+        ("guide panel", "guidePanel"),
+        ("month lock", "btnLock"),
+        ("cert status filter", "fCertStatus"),
+        ("advance schedule section", "tblAdvance"),
+        ("retention aging section", "tblRetentionAging"),
+        ("committed section", "tblCommitted"),
+        ("import preview", "showImportPreview"),
+        ("backup restore", "validateBackup"),
+        ("print reports", "data-report"),
         ("earned method selector", "methodSel"),
         ("SAMPLE labelled", "بيانات SAMPLE خيالية"),
         ("no external resources", None),
     ]:
         if needle is None:
             ext = re.findall(r'(?:src|href)\s*=\s*"https?://', html)
-            check(name, not ext, str(ext))
+            check(name, len(ext) == 0, str(ext))
         else:
             check(name, needle in html)
     check("16px input rule present", html.count("font-size:16px") >= 2)
@@ -234,8 +340,8 @@ def main():
         check("build_workbook.py runs", proc.returncode == 0, proc.stdout + proc.stderr)
         wb = load_workbook(out_xlsx)
         expect = ["شرح", "مشاريع-عقود", "مقايسة-BOQ", "مستخلصات",
-                  "تكاليف-التزامات", "لوحة-مؤشرات", "ذمم-واحتفاظ"]
-        check("7 arabic sheets", wb.sheetnames == expect, str(wb.sheetnames))
+                  "تكاليف-التزامات", "لوحة-مؤشرات", "ذمم-واحتفاظ", "جدول-استرداد-المقدم", "جدول-القيم-وفحص"]
+        check("9 arabic sheets", wb.sheetnames == expect, str(wb.sheetnames))
         check("all sheets RTL", all(ws.sheet_view.rightToLeft for ws in wb.worksheets))
         check("no external links", not getattr(wb, "_external_links", []))
         formulas = yellow = blue = 0
@@ -287,7 +393,7 @@ def main():
                 got = d.cell(row=row, column=2).value
                 check(f"LO KPI row {row} = {val}", got is not None and abs(got - val) < 0.01,
                       f"got {got}")
-            for row in range(6, 13):
+            for row in range(6, 17):
                 got = d.cell(row=row, column=4).value
                 check(f"LO zero check row {row}", got is not None and abs(got) < 0.005, f"got {got}")
             ar = wb2["ذمم-واحتفاظ"]
@@ -297,6 +403,10 @@ def main():
             errs = [(ws.title, c.coordinate, c.value) for ws in wb2.worksheets
                     for row in ws.iter_rows() for c in row
                     if isinstance(c.value, str) and c.value.startswith("#")]
+            sovws = wb2["جدول-القيم-وفحص"]
+            check("LO sov diff zero", sovws["N21"].value is not None and abs(sovws["N21"].value) < 0.005, f"got {sovws['N21'].value}")
+            check("LO sov variance zero", sovws["E21"].value is not None and abs(sovws["E21"].value) < 0.005, f"got {sovws['E21'].value}")
+            check("LO stored total", sovws["G21"].value is not None and abs(sovws["G21"].value - 1730000) < 0.01, f"got {sovws['G21'].value}")
             check("LO no formula errors", not errs, str(errs[:5]))
 
     print("== Forbidden-claims scan ==")
@@ -309,6 +419,8 @@ def main():
           "لا يقدّم استشارة قانونية" in html or "لا يقدم استشارة قانونية" in readme)
 
     print(f"\nALL {len(PASS)} CHECKS PASSED")
+
+
 
 
 if __name__ == "__main__":
