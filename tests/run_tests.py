@@ -236,9 +236,9 @@ approx(m.computeAll(restored.state,'boq',today).totals.billed,t.billed,'backup t
 assert.strictEqual(m.validateBackup({app:'other',projects:[]}).ok,false,'foreign backup rejected');
 assert.strictEqual(m.validateBackup({app:'construction-job-costing',projects:[{id:'x'}],boq:[],certs:[],costs:[]}).ok,false,'corrupt backup rejected');
 const xml = m.buildExcelXml(seed,'boq',today);
-assert.strictEqual((xml.match(/Worksheet ss:Name/g)||[]).length,10,'excel xml 10 sheets');
+assert.strictEqual((xml.match(/Worksheet ss:Name/g)||[]).length,11,'excel xml 11 sheets incl import sheet');
 assert(xml.includes('جدول القيم')&&xml.includes('فحص التحصيل'),'excel sov sheets');
-assert(xml.includes('جدول استرداد المقدم'),'excel advance sheet');
+assert(xml.includes('جدول استرداد الدفعة المقدمة'),'excel advance sheet');
 
 
 // --- v3 schedule of values + collected/due/retention check ---
@@ -303,7 +303,7 @@ def main():
         ("localStorage persistence", "localStorage"),
         ("csv import/export", "toCSV(state)"),
         ("reset SAMPLE", "btnReset"),
-        ("v3 version note", "v3 بتاريخ 2026-12-27"),
+        ("v3 version note", "الإصدار v3 بتاريخ 27/12/2026"),
         ("sov section", "tblSov"),
         ("collect check section", "tblCollectCheck"),
         ("empty start", "if(!state)state=emptyState()"),
@@ -318,7 +318,7 @@ def main():
         ("backup restore", "validateBackup"),
         ("print reports", "data-report"),
         ("earned method selector", "methodSel"),
-        ("SAMPLE labelled", "بيانات SAMPLE خيالية"),
+        ("SAMPLE labelled", "البيانات التجريبية (SAMPLE) اختيارية ومعلنة"),
         ("no external resources", None),
     ]:
         if needle is None:
@@ -340,7 +340,7 @@ def main():
         check("build_workbook.py runs", proc.returncode == 0, proc.stdout + proc.stderr)
         wb = load_workbook(out_xlsx)
         expect = ["شرح", "مشاريع-عقود", "مقايسة-BOQ", "مستخلصات",
-                  "تكاليف-التزامات", "لوحة-مؤشرات", "ذمم-واحتفاظ", "جدول-استرداد-المقدم", "جدول-القيم-وفحص"]
+                  "تكاليف-التزامات", "لوحة-مؤشرات", "ذمم-واحتفاظ", "جدول-استرداد-الدفعة-المقدمة", "جدول-القيم-وفحص"]
         check("9 arabic sheets", wb.sheetnames == expect, str(wb.sheetnames))
         check("all sheets RTL", all(ws.sheet_view.rightToLeft for ws in wb.worksheets))
         check("no external links", not getattr(wb, "_external_links", []))
@@ -359,7 +359,7 @@ def main():
         check(f"yellow inputs ({yellow}) / blue formulas ({blue})", yellow > 300 and blue > 900)
         dash = wb["لوحة-مؤشرات"]
         check("dashboard charts", len(dash._charts) >= 2)
-        check("method input cell", dash["B3"].value == "نسبة إنجاز BOQ")
+        check("method input cell", dash["B3"].value == "حسب نسبة إنجاز بنود المقايسة (BOQ)")
         check("validations present",
               sum(len(ws.data_validations.dataValidation) for ws in wb.worksheets) >= 4)
         for name in expect[1:]:
@@ -418,6 +418,30 @@ def main():
     check("no legal-advice offering",
           "لا يقدّم استشارة قانونية" in html or "لا يقدم استشارة قانونية" in readme)
 
+    # --- dates + Excel/CSV import-export round trip (DD/MM/YYYY) ---
+    if node:
+        import json as _json
+        _core = re.search(r'<script>(.*?)</script>', html, re.S).group(1).split('/* ===== Browser app ===== */')[0]
+        _js = _core + '\nfunction unesc(s){return s.replace(/&lt;/g,\'<\').replace(/&gt;/g,\'>\').replace(/&quot;/g,\'"\').replace(/&amp;/g,\'&\');}\nfunction serialOf(iso){return Math.round((new Date(iso+\'T00:00:00Z\')-Date.UTC(1899,11,30))/86400000);}\nfunction parseML(xml){const sheets=[];const wsRe=/<Worksheet ss:Name="([^"]*)">([\\s\\S]*?)<\\/Worksheet>/g;let m;\n  while((m=wsRe.exec(xml))){const rows=[];const rowRe=/<Row[^>]*>([\\s\\S]*?)<\\/Row>/g;let r;\n    while((r=rowRe.exec(m[2]))){const cells=[];const cellRe=/<Cell([^>]*)>(?:<Data ss:Type="([^"]*)">([\\s\\S]*?)<\\/Data>)?<\\/Cell>/g;let c;\n      while((c=cellRe.exec(r[1]))){const im=/ss:Index="(\\d+)"/.exec(c[1]);\n        if(im){while(cells.length<+im[1]-1)cells.push(\'\');}\n        let v=c[3]==null?\'\':unesc(c[3]);\n        if(c[2]===\'DateTime\')v=serialOf(v.slice(0,10));else if(c[2]===\'Number\')v=Number(v);\n        cells.push(v);}\n      rows.push(cells);}\n    sheets.push({name:unesc(m[1]),rows});}\n  return sheets;}\n\nconst out={};\nout.fmt=[fmtDate(\'2026-12-29\'),fmtMonth(\'2026-12\')];\nout.parse=[parseDateLoose(\'29/12/2026\'),parseDateLoose(\'2026-12-29\'),\n  parseDateLoose(serialOf(\'2026-12-29\')),parseDateLoose(\'31/02/2026\')||\'rejected\',\n  parseDateLoose(\'٢٩/١٢/٢٠٢٦\')];\nconst st=seedData(new Date(\'2026-12-26T00:00:00Z\'));\nconst pick=t=>[t.contract,t.earned,t.billed,t.receivable,t.retentionHeld,\n  t.advanceBalance,t.committed,t.actual,t.forecastMargin];\nout.before=pick(computeAll(st,\'boq\',\'2026-12-26\').totals);\nconst rt=parseCSV(toCSV(st));\nout.csvAfter=pick(computeAll(rt.state||rt,\'boq\',\'2026-12-26\').totals);\nconst xml=buildExcelXml(st,\'boq\',\'2026-12-26\');\nout.xmlMeta=[(xml.match(/ss:Type="DateTime"/g)||[]).length>50,\n  (xml.match(/ss:Type="Number"/g)||[]).length>100,xml.includes(\'dd/mm/yyyy\'),\n  xml.includes(\'بيانات للاستيراد\')];\nconst imp=importSheets(parseML(xml).map(s=>s.rows),[]);\nout.excelAfter=pick(computeAll(imp.state||imp,\'boq\',\'2026-12-26\').totals);\nout.excelErrors=imp.errors.length;\nconst ar=importSheets([[[\'نوع البيانات\',\'الكود\',\'اسم المشروع\',\'العميل\',\'الحالة\',\'قيمة العقد\',\'تاريخ البدء\',\'تاريخ الانتهاء المتوقع\',\'نسبة الاحتفاظ\',\'الدفعة المقدمة المستلمة\',\'التكلفة المتبقية المتوقعة لإتمام العمل\'],\n  [\'مشروع\',\'PRJ-1\',\'مشروع أ\',\'عميل أ\',\'جارٍ\',\'1,000,000\',\'01/01/2026\',\'31/12/2027\',\'5\',\'100000\',\'600000\']]],[]);\nconst en=importSheets([[[\'record_type\',\'code\',\'name\',\'client\',\'status\',\'contract_value\',\'start_date\',\'end_date\',\'retention_pct\',\'advance_received\',\'forecast_etc\'],\n  [\'project\',\'PRJ-2\',\'Project B\',\'Client B\',\'جارٍ\',2000000,\'2026-01-01\',\'31/12/2027\',5,200000,1200000]]],[]);\nout.headers=[ar.projects.length,ar.projects[0].start,en.projects.length,en.projects[0].end];\nconst bad=importSheets([[[\'نوع البيانات\',\'الكود\',\'اسم المشروع\',\'العميل\',\'الحالة\',\'قيمة العقد\',\'تاريخ البدء\'],\n  [\'مشروع\',\'PRJ-3\',\'مشروع ج\',\'عميل ج\',\'جارٍ\',\'xyz\',\'31/02/2026\']]],[]);\nout.badError=bad.errors.join(\' \');\nconsole.log(JSON.stringify(out));\n'
+        with tempfile.TemporaryDirectory() as _td:
+            _p = Path(_td) / 'roundtrip.js'; _p.write_text(_js, encoding='utf-8')
+            _r = subprocess.run([node, str(_p)], capture_output=True, text=True)
+        _o = _json.loads(_r.stdout) if _r.returncode == 0 else {}
+        check('dates display DD/MM/YYYY and MM/YYYY', _o.get('fmt') == ['29/12/2026', '12/2026'], str(_o.get('fmt')))
+        check('date import accepts DD/MM/YYYY, ISO, Excel serial, Arabic digits; rejects 31/02',
+              _o.get('parse') == ['2026-12-29'] * 3 + ['rejected', '2026-12-29'], str(_o.get('parse')))
+        check('Excel export has real DateTime cells, numeric cells, dd/mm/yyyy format',
+              _o.get('xmlMeta') == [True, True, True, True], str(_o.get('xmlMeta')))
+        check('Arabic and English import headers both accepted',
+              len(_o.get('headers') or []) == 4 and _o['headers'][0] == 1 and _o['headers'][2] == 1, str(_o.get('headers')))
+        check('bad date gives clear Arabic error with example',
+              'تاريخ غير مفهوم' in (_o.get('badError') or '') and '29/12/2026' in (_o.get('badError') or ''), str(_o.get('badError')))
+        check('CSV export re-imports with totals preserved', _o.get('csvAfter') == _o.get('before'), str(_o))
+        check('Excel export re-imports with totals preserved and no errors',
+              _o.get('excelAfter') == _o.get('before') and _o.get('excelErrors') == 0, str(_o))
+    check('no shadda in app, README, workbook builder, preview',
+          '\u0651' not in (html + readme + (ROOT / 'build_workbook.py').read_text(encoding='utf-8')
+                            + (ROOT / 'preview.svg').read_text(encoding='utf-8')))
     print(f"\nALL {len(PASS)} CHECKS PASSED")
 
 
