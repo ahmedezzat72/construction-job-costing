@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>معمار MI'MAR v3 — دفتر تكاليف المقاولات والمستخلصات</title>
-<meta name="description" content="نظام بالعربية لتكاليف مشاريع المقاولات: مقايسة الأعمال (BOQ)، ودورة المستخلصات، ومبلغ الاحتفاظ والإفراج عنه، وجدول استرداد الدفعة المقدمة، والمبالغ الملتزم بها مقابل التكلفة الفعلية، والأعمال التي لم تفوتر بعد (WIP) والفوترة الزائدة أو الناقصة، والهامش المتوقع، وقفل الشهر. يبدأ فارغًا، والبيانات التجريبية (SAMPLE) اختيارية ومعلنة.">
+<title>معمار MI'MAR v4 — دفتر تكاليف المقاولات والمستخلصات</title>
+<meta name="description" content="نظام بالعربية لتكاليف مشاريع المقاولات: مقايسة الأعمال (BOQ)، ودورة المستخلصات، ومبلغ الاحتفاظ والإفراج عنه، وجدول استرداد الدفعة المقدمة، وسجل عقود مقاولي الباطن بمحتجز له سقف وخصومات على الحساب وفجوة مطالبة، وتوقع تكلفة الإتمام حسب فئة التكلفة، والمبالغ الملتزم بها مقابل التكلفة الفعلية، والأعمال التي لم تفوتر بعد (WIP) والفوترة الزائدة أو الناقصة، والهامش المتوقع، وقفل الشهر. يبدأ فارغًا، والبيانات التجريبية (SAMPLE) اختيارية ومعلنة.">
 <style>
 :root{
-  --basalt:#14110c;--basalt2:#1e1a13;--stone:#f5ecdb;--stone2:#eadfc8;--paper:#fbf7ee;
-  --brass:#c19a4b;--brass2:#e3c37c;--ink:#241d12;--muted:#6f6350;--line:#ddd0b4;
-  --teal:#17635a;--rust:#a63d2a;--olive:#5d6b35;--blue:#27567d;--card:#fffdf7;
-  --shadow:0 14px 34px rgba(35,26,10,.13);--radius:18px;
+  --basalt:#123f48;--basalt2:#17505a;--stone:#eef6f5;--stone2:#d9e9e7;--paper:#edf5f3;
+  --brass:#1b7f8e;--brass2:#7fd1dd;--ink:#17303a;--muted:#4d6570;--line:#cfe0e2;
+  --teal:#17505a;--rust:#a63d2a;--olive:#5d6b35;--blue:#27567d;--card:#ffffff;
+  --shadow:0 14px 34px rgba(18,63,72,.13);--radius:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{max-width:100%;overflow-x:clip}
 body{margin:0;background:
-  repeating-linear-gradient(90deg,rgba(193,154,75,.055) 0 1px,transparent 1px 72px),
-  repeating-linear-gradient(0deg,rgba(193,154,75,.045) 0 1px,transparent 1px 72px),
-  linear-gradient(180deg,#f3ead7,#fbf7ee 340px,#f6efe0);
+  repeating-linear-gradient(90deg,rgba(27,127,142,.05) 0 1px,transparent 1px 72px),
+  repeating-linear-gradient(0deg,rgba(27,127,142,.04) 0 1px,transparent 1px 72px),
+  linear-gradient(180deg,#e3efec,#edf5f3 340px,#e8f1ef);
   color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;
   padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid rgba(23,99,90,.55);outline-offset:2px}
+:focus-visible{outline:3px solid #2a9db8;outline-offset:3px;border-radius:6px}
 .wrap{width:min(1440px,100%);margin:0 auto;padding:0 clamp(12px,3vw,34px) calc(42px + env(safe-area-inset-bottom))}
 .hero{margin:0 calc(-1*clamp(12px,3vw,34px));padding:calc(26px + env(safe-area-inset-top)) clamp(16px,4vw,52px) 30px;
   background:
-   radial-gradient(700px 300px at 12% -40px,rgba(227,195,124,.34),transparent 62%),
-   repeating-linear-gradient(90deg,rgba(245,236,219,.05) 0 1px,transparent 1px 64px),
-   repeating-linear-gradient(0deg,rgba(245,236,219,.04) 0 1px,transparent 1px 64px),
-   linear-gradient(135deg,#100d08,#241c10 58%,#171208);
+   radial-gradient(700px 300px at 12% -40px,rgba(127,209,221,.32),transparent 62%),
+   repeating-linear-gradient(90deg,rgba(238,246,245,.05) 0 1px,transparent 1px 64px),
+   repeating-linear-gradient(0deg,rgba(238,246,245,.04) 0 1px,transparent 1px 64px),
+   linear-gradient(135deg,#0d2b33,#123f48 58%,#17505a);
   color:var(--stone);border-bottom:4px solid var(--brass);border-radius:0 0 34px 34px;box-shadow:var(--shadow)}
 .brandrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .brand{display:flex;gap:14px;align-items:center;min-width:0}
@@ -38,24 +38,24 @@ button{cursor:pointer}
   display:grid;place-items:center;font-family:Georgia,serif;font-size:27px;color:var(--brass2);background:rgba(193,154,75,.12)}
 .brand h1{margin:0;font-size:clamp(27px,4.6vw,46px);line-height:1.15;font-family:Georgia,"Times New Roman",serif;font-weight:700;overflow-wrap:anywhere}
 .brand h1 span{color:var(--brass2);letter-spacing:.14em;font-size:.52em;vertical-align:middle}
-.brand p{margin:2px 0 0;color:#d8c9a8}
+.brand p{margin:2px 0 0;color:#bcd8da}
 .badge{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border:1px solid var(--brass2);
-  border-radius:999px;color:#ffe9b8;background:rgba(193,154,75,.16);font-weight:700;white-space:nowrap}
+  border-radius:999px;color:#dff4f7;background:rgba(127,209,221,.16);font-weight:700;white-space:nowrap}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:20px;margin-top:24px;align-items:stretch}
 .hero h2{margin:0 0 8px;font-size:clamp(21px,3.2vw,32px);line-height:1.45}
-.hero .lead{margin:0;color:#e8dcbf;max-width:78ch}
-.assumption{background:rgba(245,236,219,.07);border:1px solid rgba(227,195,124,.5);border-radius:var(--radius);padding:16px}
+.hero .lead{margin:0;color:#d7e9ea;max-width:78ch}
+.assumption{background:rgba(238,246,245,.07);border:1px solid rgba(127,209,221,.5);border-radius:var(--radius);padding:16px}
 .assumption label{display:block;font-weight:700;color:var(--brass2);margin-bottom:6px}
 .assumption select,.assumption input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--brass);
-  background:#fffaf0;color:var(--ink);padding:9px 12px}
-.assumption small{display:block;color:#d8c9a8;margin-top:7px}
+  background:#ffffff;color:var(--ink);padding:9px 12px}
+.assumption small{display:block;color:#bcd8da;margin-top:7px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{min-height:46px;padding:9px 17px;border-radius:999px;border:1px solid var(--brass);
-  background:linear-gradient(180deg,var(--brass2),var(--brass));color:#211806;font-weight:800;
+  background:linear-gradient(180deg,#2a9db8,var(--brass));color:#ffffff;font-weight:800;
   display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;text-align:center}
-.btn.ghost{background:transparent;color:var(--stone);border-color:rgba(227,195,124,.75)}
+.btn.ghost{background:transparent;color:var(--stone);border-color:rgba(127,209,221,.75)}
 .btn.dark{background:var(--basalt);color:var(--stone);border-color:var(--basalt)}
-.btn.light{background:#fffaf0;color:var(--ink)}
+.btn.light{background:#ffffff;color:var(--ink)}
 .btn.danger{background:#fff1ec;color:var(--rust);border-color:#e0a493}
 .btn.small{min-height:44px;padding:7px 13px;font-size:.92rem}
 .btn:hover{filter:brightness(1.05)}
@@ -66,16 +66,16 @@ button{cursor:pointer}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .field{min-width:0}
 .field label{display:block;font-weight:700;margin-bottom:5px;font-size:.94rem}
-.field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid #cbbd9c;border-radius:12px;
-  background:#fff;padding:9px 12px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;border:1px solid #a9c6ca;border-radius:12px;
+  background:var(--card);padding:9px 12px;color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:13px;margin-top:20px}
-.kpi{background:linear-gradient(160deg,var(--basalt2),#2b2111);color:var(--stone);border:1px solid #4a3a1e;
+.kpi{background:var(--card);color:var(--ink);border:1px solid var(--line);
   border-top:4px solid var(--brass);border-radius:16px;padding:15px;min-width:0;box-shadow:var(--shadow);
   container-type:inline-size}
-.kpi .t{color:#d8c9a8;font-size:.92rem;font-weight:700}
+.kpi .t{color:var(--muted);font-size:.92rem;font-weight:700}
 .kpi .v{font-size:clamp(18px,2vw,25px);font-size:clamp(16px,10.5cqi,25px);font-weight:900;line-height:1.35;
   letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kpi .n{color:#cbbd9c;font-size:.88rem}
+.kpi .n{color:var(--muted);font-size:.88rem}
 .kpi.good{border-top-color:#7fae62}.kpi.warn{border-top-color:#d99a3d}.kpi.bad{border-top-color:#c65a43}
 .checks{display:flex;flex-wrap:wrap;gap:9px}
 .check{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:7px 13px;border-radius:999px;
@@ -88,8 +88,8 @@ button{cursor:pointer}
 .bar-row{display:grid;grid-template-columns:minmax(92px,1.05fr) minmax(0,2fr) minmax(74px,.8fr);gap:9px;align-items:center;margin:9px 0}
 .bar-row .lab{overflow-wrap:anywhere;font-weight:650}
 .bar-row .val{text-align:left;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.track{height:20px;background:#eee2c8;border-radius:999px;overflow:hidden;min-width:0}
-.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brass),var(--brass2));min-width:0;max-width:100%}
+.track{height:20px;background:#dcebe9;border-radius:999px;overflow:hidden;min-width:0}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brass),#2a9db8);min-width:0;max-width:100%}
 .fill.teal{background:linear-gradient(90deg,#0f4d45,#2b8a7a)}
 .fill.rust{background:linear-gradient(90deg,#84301f,#c65a43)}
 .fill.blue{background:linear-gradient(90deg,#1c425f,#4a7fa8)}
@@ -97,28 +97,28 @@ button{cursor:pointer}
 .legend{color:var(--muted);font-size:.9rem}
 .headrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .headrow h2{margin:0}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:12px;max-width:100%}
-table{border-collapse:collapse;width:100%;min-width:820px;background:#fff;font-variant-numeric:tabular-nums}
-th,td{padding:10px 11px;border-bottom:1px solid #eee3cb;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+.tablewrap{overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:12px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:820px;background:var(--card);font-variant-numeric:tabular-nums}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
 th{background:var(--basalt);color:var(--stone);white-space:normal;line-height:1.45}
-tbody tr:nth-child(even){background:#fdf8ec}
-tbody tr:hover{background:#f7edd3}
+tbody tr:nth-child(even){background:#f4f9f8}
+tbody tr:hover{background:#e9f3f2}
 .num{white-space:nowrap}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1e5c9;border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#e3efec;border:1px solid var(--line);font-size:.88rem;font-weight:700}
 .pill.ok{background:#e7f2df}.pill.warn{background:#fdf0d3}.pill.bad{background:#fde4dc}
 .actions{display:flex;flex-wrap:wrap;gap:7px}
-.iconbtn{min-width:44px;min-height:44px;padding:7px 12px;border-radius:11px;border:1px solid #cbbd9c;background:#fffaf0;font-weight:750}
+.iconbtn{min-width:44px;min-height:44px;padding:7px 12px;border-radius:11px;border:1px solid #a9c6ca;background:var(--card);color:var(--ink);font-weight:750}
 .iconbtn.del{color:var(--rust)}
 .alerts{display:grid;gap:9px}
 .alert{padding:11px 14px;border-radius:13px;background:#fdf3dc;border:1px solid #e5c87e;overflow-wrap:anywhere}
 .alert.bad{background:#fdeeea;border-color:#e3a08e}
 .alert.ok{background:#eef5e9;border-color:#b9cfa8}
 .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:13px}
-.method article{background:#fdf8ec;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
-.method h3{margin:0 0 6px}.method p{margin:0;color:#4d4331}
+.method article{background:#f4f9f8;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.method h3{margin:0 0 6px}.method p{margin:0;color:var(--muted)}
 dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;
   background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(16,13,8,.62)}
+dialog::backdrop{background:rgba(10,35,42,.62)}
 .modal{padding:clamp(16px,3vw,28px)}
 .modal h2{margin:0 0 4px}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin-top:14px}
@@ -167,10 +167,9 @@ footer{color:var(--muted);text-align:center;margin-top:28px;padding:0 8px}
 
 /* وضوح القراءة والتباين */
 body{font-size:16px}
-.sub,.kpi .n{color:#5d5140}
-.kpi .n{color:#d8c9a8}
+.sub{color:var(--muted)}
 table{font-size:.97rem}
-tbody tr:nth-child(even) td{background:#fbf4e2}
+tbody tr:nth-child(even) td{background:#f4f9f8}
 th{position:sticky;top:0;z-index:1}
 button,.btn{transition:filter .15s ease,transform .05s ease}
 button:hover,.btn:hover{filter:brightness(1.07)}
@@ -178,6 +177,32 @@ button:active,.btn:active{transform:translateY(1px)}
 .kpi .v{overflow-wrap:anywhere;white-space:normal}
 @media (max-width:560px){.panel{padding:13px}th,td{padding:8px 9px}.brand h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* v4: dark theme (saved), tabular numbers, signed direction marks */
+body,table,.kpi .v,.num{font-variant-numeric:tabular-nums}
+.sign-plus{color:#2e6b34;font-weight:800}.sign-neg{color:var(--rust);font-weight:800}
+html[data-theme="dark"]{--basalt:#0d2b33;--basalt2:#123f48;--stone:#eef6f5;--paper:#0f2731;
+  --ink:#eef6f5;--muted:#b9cdd2;--line:#2a4a54;--card:#17333e;--shadow:0 14px 34px rgba(0,0,0,.4)}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#0b222b,#0f2731 340px,#0d2530);color:var(--ink)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .kpi{background:var(--card)}
+html[data-theme="dark"] table{background:var(--card)}
+html[data-theme="dark"] tbody tr:nth-child(even),html[data-theme="dark"] tbody tr:nth-child(even) td{background:#1b3b47}
+html[data-theme="dark"] tbody tr:hover{background:#214654}
+html[data-theme="dark"] th{background:#0d2b33;color:var(--stone)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .btn.light{background:#102c36;color:var(--ink);border-color:#35606c}
+html[data-theme="dark"] .method article{background:#1b3b47}
+html[data-theme="dark"] .pill{background:#214654;color:var(--ink)}
+html[data-theme="dark"] .pill.ok{background:#274d2c}html[data-theme="dark"] .pill.warn{background:#5a4716}
+html[data-theme="dark"] .pill.bad{background:#5c2a20}
+html[data-theme="dark"] .check{background:#274d2c;color:#dff0dd;border-color:#3c6b42}
+html[data-theme="dark"] .check.fail{background:#5c2a20;color:#f6d9d2;border-color:#8a4636}
+html[data-theme="dark"] .alert{background:#4a3d16;color:#f3e5bb;border-color:#7a6526}
+html[data-theme="dark"] .alert.bad{background:#5c2a20;color:#f6d9d2;border-color:#8a4636}
+html[data-theme="dark"] .alert.ok{background:#274d2c;color:#dff0dd;border-color:#3c6b42}
+html[data-theme="dark"] dialog{background:#17333e;color:var(--ink)}
+html[data-theme="dark"] .track{background:#214654}
+html[data-theme="dark"] .sign-plus{color:#9fd49a}
+@media print{.tablewrap{max-height:none}}
 </style>
 </head>
 <body>
@@ -206,11 +231,12 @@ button:active,.btn:active{transform:translateY(1px)}
         <button class="btn ghost" id="btnRestore" type="button">استعادة نسخة احتياطية</button>
         <input id="fileRestore" type="file" accept=".json,application/json" hidden>
         <button class="btn ghost" id="btnGuide" type="button" aria-expanded="false">دليل الاستخدام</button>
+        <button class="btn ghost" id="btnTheme" type="button" aria-pressed="false">الوضع الداكن</button>
         <button class="btn ghost" id="btnPrint" type="button">طباعة / PDF</button>
         <button class="btn ghost" id="btnReset" type="button">تحميل البيانات التجريبية (SAMPLE)</button>
         <button class="btn ghost" id="btnClear" type="button">مسح كل البيانات والبدء من جديد</button>
       </div>
-      <p class="lead" style="margin-top:10px">الإصدار v3 بتاريخ 27/12/2026: جدول قيم بنود المقايسة يوضح المواد الموجودة بالموقع والمبلغ المتبقي لإتمام كل بند، وفحص المبلغ المحصل والمستحق والاحتفاظ لكل مشروع ومستخلص. يبدأ التطبيق فارغًا لبياناتك الفعلية، والبيانات التجريبية (SAMPLE) اختيارية ومعلنة، وبياناتك المحفوظة من قبل تبقى كما هي.</p>
+      <p class="lead" style="margin-top:10px">الإصدار v4 بتاريخ 30/12/2026: سجل عقود مقاولي الباطن بأعمال معتمدة ومطالبة ومحتجز له سقف اختياري وخصومات على الحساب مفصلة ومستحق حالي وفحص صفر لكل عقد، وتوقع تكلفة الإتمام حسب فئة التكلفة لكل مشروع بموازنة وملتزم وفعلي ومالك توقع وسبب تغيير. يبدأ التطبيق فارغًا لبياناتك الفعلية، والبيانات التجريبية (SAMPLE) اختيارية ومعلنة، وبياناتك المحفوظة من قبل تبقى كما هي وتترحل دون فقد.</p>
     </div>
     <div class="assumption">
       <label for="methodSel">طريقة حساب الإيراد المكتسب (يمكنك تغييرها)</label>
@@ -239,7 +265,9 @@ button:active,.btn:active{transform:translateY(1px)}
       <button class="btn light small" data-report="aging" type="button">المبالغ المستحقة والاحتفاظ وأعمارها</button>
       <button class="btn light small" data-report="advance" type="button">جدول استرداد الدفعة المقدمة</button>
       <button class="btn light small" data-report="committed" type="button">المبالغ الملتزم بها مقابل التكلفة الفعلية</button>
-      <button class="btn light small" data-report="sov" type="button">جدول القيم وفحص التحصيل</button></div></div>
+      <button class="btn light small" data-report="sov" type="button">جدول القيم وفحص التحصيل</button>
+      <button class="btn light small" data-report="sub" type="button">عقود مقاولي الباطن</button>
+      <button class="btn light small" data-report="forecast" type="button">توقع التكلفة حسب الفئة</button></div></div>
   </div>
   <p id="lockedList" class="sub" style="margin-top:10px"></p>
   <div id="ioMsg" class="io-msg" role="status" aria-live="polite"></div>
@@ -259,6 +287,9 @@ button:active,.btn:active{transform:translateY(1px)}
     <li><strong>الاستيراد والتصدير:</strong> يمكنك استيراد ملف Excel أو CSV بعناوين أعمدة عربية أو إنجليزية، مع معاينة قبل التطبيق وأخطاء مرقمة برقم الصف. التواريخ تقبل بصيغة يوم/شهر/سنة مثل 29/12/2026، أو سنة-شهر-يوم، أو خلية تاريخ حقيقية في Excel. وتقرير Excel (.xls) المنسق يجهز في متصفحك دون مكتبات خارجية، وفيه ورقة «بيانات للاستيراد» تستطيع استيرادها من جديد كما هي. وملف CSV بالتواريخ بصيغة يوم/شهر/سنة. والنسخة الاحتياطية (JSON) يتحقق منها قبل الاستعادة، وترفض الملفات التي ليست نسخًا من هذا التطبيق.</li>
     <li><strong>قفل الشهر والمسح:</strong> اقفل الشهر بعد اعتماده حتى لا تعدل مستخلصاته وتكاليفه. ومسح كل البيانات يطلب تأكيدًا مزدوجًا وكتابة كلمة «مسح»، فاحفظ نسخة احتياطية (JSON) أولًا إن كنت تحتاجها.</li>
     <li><strong>جدول القيم وفحص التحصيل:</strong> سجل المواد الموجودة بالموقع في بند المقايسة، فتظهر في جدول القيم منفصلة عن الإيراد المكتسب من الأعمال المنفذة، وراجع المبلغ المتبقي لإتمام البند وفرق مجموع الجدول عن إجمالي العقد. وفحص المبلغ المحصل والمستحق والاحتفاظ يثبت أن كل مبلغ مفوتر إما محصل، أو المبلغ المستحق، أو محتجز للاحتفاظ، أو مسترد من الدفعة المقدمة، أو مخصوم.</li>
+    <li><strong>عقود مقاولي الباطن:</strong> لكل عقد باطن سجل قيمة العقد والأعمال المعتمدة تراكميا ومطالبة المقاول تراكميا ونسبة المحتجز وسقف المحتجز إن وجد والمفرج عنه وتاريخ الإفراج المتوقع والدفعة المقدمة المدفوعة والمسترد منها والخصومات على الحساب مفصلة بسطر لكل خصم (وصف ومبلغ ونوع: خامات أو غرامة أو إصلاح أو أخرى) والمدفوع. المحتجز الإجمالي = الأقل من (النسبة × المعتمد التراكمي) والسقف إن وجد، والمحتجَز = الإجمالي − المفرج عنه. والصافي المستحق التراكمي = المعتمد − المحتجز الإجمالي − مسترد المقدم − الخصومات على الحساب، والمستحق الحالي = الصافي التراكمي − المدفوع. وفجوة المطالبة = مطالبة المقاول − المعتمد، فالموجبة تعني أن المقاول يطالب بأكثر مما اعتمد. وفحص كل عقد: المعتمد = المدفوع + المستحق الحالي + المحتجز الإجمالي + مسترد المقدم + الخصومات على الحساب، والفرق صفر.</li>
+    <li><strong>توقع التكلفة حسب الفئة:</strong> لكل مشروع وفئة تكلفة (مواد وعمالة ومعدات ومقاولو باطن وأخرى) سجل موازنة الفئة وتكلفة الإتمام اليدوية ومالك التوقع وسبب التغيير وتاريخ التحديث. الملتزم والفعلي يأتيان من سجلات التكلفة الحالية، والتكلفة النهائية المتوقعة للفئة (EAC) = الفعلي + تكلفة الإتمام، والفرق = الموازنة − EAC بعلامة + أو −. وتنبيهات: تكلفة إتمام أقل من الالتزام المفتوح، وملتزم فوق الموازنة، وتوقع أقدم من 35 يوما أو بلا مالك أو سبب. وفرق فحص التوقع معلن صراحة: مجموع EAC الفئات المسجلة مقابل EAC المشروع (الفعلي + ETC المشروع) للمشاريع التي لها توقع فئات فقط، فإذا لم تسجل كل الفئات ظهر الفرق كما هو ولا يخفى، وراجع اكتمال الفئات قبل اعتماد الرقم.</li>
+    <li><strong>الوضع الداكن والفاتح:</strong> زر الوضع الداكن في الأعلى يبدل المظهر ويحفظ اختيارك في هذا المتصفح.</li>
     <li><strong>حدود الأداة:</strong> هذه أداة لمتابعة المشاريع وحساب أرقامها، ولا تقدم استشارة قانونية أو تعاقدية، ولا تغني عن مراجعة مختص وعن شروط كل عقد.</li>
   </ol>
 </section>
@@ -366,6 +397,20 @@ button:active,.btn:active{transform:translateY(1px)}
   <div class="tablewrap"><table id="tblCollectCheck"></table></div>
 </section>
 
+<section class="panel" id="secSubcontracts">
+  <div class="headrow"><h2>عقود مقاولي الباطن</h2>
+    <button class="btn dark small no-print" data-add="subcontract" type="button">+ عقد باطن</button></div>
+  <p class="sub">لكل عقد: الأعمال المعتمدة تراكميا مقابل مطالبة المقاول، والمحتجز الإجمالي بسقف اختياري والمحتجَز بعد المفرج عنه، واسترداد المقدم، والخصومات على الحساب مفصلة، والمدفوع والمستحق الحالي. وفحص كل عقد فرقه صفر: المعتمد = المدفوع + المستحق الحالي + المحتجز الإجمالي + مسترد المقدم + الخصومات على الحساب.</p>
+  <div class="tablewrap"><table id="tblSubcontracts"></table></div>
+</section>
+
+<section class="panel" id="secForecast">
+  <div class="headrow"><h2>توقع التكلفة حسب فئة التكلفة</h2>
+    <button class="btn dark small no-print" data-add="forecast" type="button">+ توقع فئة</button></div>
+  <p class="sub">لكل مشروع وفئة: الموازنة المدخلة (وموازنة تكلفة المقايسة الإجمالية للمشروع تظهر في سطر الملخص للمقارنة، لأن بنود المقايسة ليست مصنفة بالفئة)، والملتزم والفعلي من سجلات التكلفة، وتكلفة الإتمام اليدوية، والتكلفة النهائية المتوقعة (EAC) = الفعلي + الإتمام، والفرق = الموازنة − EAC بعلامة + أو −. وفرق مجموع الفئات عن EAC المشروع معلن في سطر الملخص ولا يخفى.</p>
+  <div class="tablewrap"><table id="tblForecast"></table></div>
+</section>
+
 <section class="panel" aria-label="منهجية الحساب">
   <h2>منهجية الحساب والافتراضات</h2>
   <div class="method">
@@ -375,12 +420,14 @@ button:active,.btn:active{transform:translateY(1px)}
     <article><h3>التكلفة النهائية والهامش</h3><p>التكلفة النهائية المتوقعة = التكلفة الفعلية + التكلفة المتبقية المتوقعة لإتمام العمل (ETC)، وهي قابلة للتعديل لكل مشروع. والهامش المتوقع = قيمة العقد − التكلفة النهائية المتوقعة. وهامش الإيراد المكتسب = الإيراد المكتسب − التكلفة الفعلية.</p></article>
     <article><h3>المبالغ الملتزم بها مقابل التكلفة الفعلية</h3><p>الالتزام المتبقي = أكبر قيمة بين (المبلغ الملتزم به − التكلفة الفعلية) وصفر، لكل فئة تكلفة ولكل مشروع، ويقارن بموازنة تكلفة المقايسة لاكتشاف أي تجاوز مبكرًا.</p></article>
     <article><h3>جدول القيم وفحص التحصيل</h3><p>قيمة كل بند في جدول القيم ناقص الإيراد المكتسب منه تساوي المبلغ المتبقي لإتمام البند. والمواد الموجودة بالموقع تعرض منفصلة ولا تضاف إلى الإيراد المكتسب. وإجمالي المبلغ المفوتر ناقص المبلغ المحصل والمستحق وإجمالي الاحتفاظ والاسترداد والخصومات الأخرى يجب أن يساوي صفرًا.</p></article>
+    <article><h3>عقود الباطن</h3><p>المحتجز الإجمالي = الأقل من (نسبة المحتجز × الأعمال المعتمدة التراكمية) وسقف المحتجز إن وجد، والمحتجَز = الإجمالي − المفرج عنه. والصافي المستحق التراكمي = المعتمد − المحتجز الإجمالي − مسترد المقدم − الخصومات على الحساب، والمستحق الحالي = الصافي التراكمي − المدفوع، وفجوة المطالبة = المطالبة − المعتمد، ومتبقي العقد = قيمة العقد − المعتمد.</p></article>
+    <article><h3>توقع الفئات</h3><p>التكلفة النهائية المتوقعة للفئة (EAC) = الفعلي + تكلفة الإتمام اليدوية، والفرق = موازنة الفئة − EAC. ومجموع EAC الفئات المسجلة يقارن بـ EAC المشروع (الفعلي + ETC المشروع) للمشاريع التي لها توقع فئات، وأي فرق يعلن صراحة لأنه غالبا يعني فئات غير مسجلة أو أساس ETC مختلفا، ولا يعدل تلقائيا.</p></article>
     <article><h3>حدود النموذج</h3><p>هذه أداة تعليمية لعرض مهارات المحاسبة، وبياناتها التجريبية (SAMPLE) خيالية بالكامل. لا يقدم استشارة قانونية أو تعاقدية، ولا يغني عن مراجعة محاسبية ومهنية مختصة قبل أي قرار.</p></article>
   </div>
 </section>
 
 <footer>
-  <p>معمار MI'MAR v3 (27/12/2026) من إعداد أحمد عزت أحمد، محاسب. بياناتك تحفظ في متصفحك فقط، والبيانات التجريبية (SAMPLE) عند تحميلها خيالية ومعلنة.</p>
+  <p>معمار MI'MAR v4 (30/12/2026) من إعداد أحمد عزت أحمد، محاسب. بياناتك تحفظ في متصفحك فقط، والبيانات التجريبية (SAMPLE) عند تحميلها خيالية ومعلنة.</p>
 </footer>
 </div>
 
@@ -400,9 +447,11 @@ button:active,.btn:active{transform:translateY(1px)}
 /* ===== Pure logic (also exercised by tests/run_tests.py under Node) ===== */
 var CATEGORIES=['مواد','عمالة','معدات','مقاولو باطن','أخرى'];
 var CERT_STATUSES=['مسودة','مقدم','معتمد','مصدق','مدفوع'];
+var SUB_STATUSES=['جارٍ','مكتمل','متوقف'];
+var BACKCHARGE_TYPES=['خامات','غرامة','إصلاح','أخرى'];
 var COUNTABLE_CERT=['معتمد','مصدق','مدفوع'];
 function isCountableCert(c){return !c.status||COUNTABLE_CERT.indexOf(c.status)>=0;}
-var CSV_HEADER=['record_type','id','project_id','code','name','client','location','status','contract_value','start_date','end_date','retention_pct','advance_received','forecast_etc','date','category','description','unit','qty','rate','cost_rate','pct_complete','committed','actual','gross','advance_recovery','deductions','collected','due_date','supplier','variations','retention_released','retention_release_date','cert_status','stored_materials'];
+var CSV_HEADER=['record_type','id','project_id','code','name','client','location','status','contract_value','start_date','end_date','retention_pct','advance_received','forecast_etc','date','category','description','unit','qty','rate','cost_rate','pct_complete','committed','actual','gross','advance_recovery','deductions','collected','due_date','supplier','variations','retention_released','retention_release_date','cert_status','stored_materials','subcontractor','scope','approved_cumulative','claimed_cumulative','retention_cap','advance_paid','advance_recovered','backcharges_json','paid','forecast_budget','cost_to_complete','forecast_owner','forecast_reason','forecast_updated'];
 function num(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(n)?n:0;}
 function round2(v){return Math.round((num(v)+Number.EPSILON)*100)/100;}
 function fmtDate(v){var s=String(v===null||v===undefined?"":v).trim();
@@ -440,6 +489,102 @@ function boqMath(item){
   return {value:value,budget:budget,earned:earned,stored:stored,
     balanceToFinish:round2(value-earned)};
 }
+function daysBetween(from,to){
+  if(!from||!to)return null;
+  var d=Math.floor((new Date(to)-new Date(from))/86400000);
+  return isFinite(d)?d:null;}
+function parseBackcharges(v){
+  if(Array.isArray(v))return v.map(function(b){return {description:String(b&&b.description||''),
+    amount:num(b&&b.amount),type:BACKCHARGE_TYPES.indexOf(b&&b.type)>=0?b.type:'أخرى'};});
+  var text=String(v===null||v===undefined?'':v).trim();
+  if(!text)return [];
+  if(text.charAt(0)==='['){try{return parseBackcharges(JSON.parse(text));}catch(e){return [];}}
+  return text.split(/\r?\n|;/).map(function(line){return line.trim();}).filter(Boolean)
+    .map(function(line){var parts=line.split('|').map(function(x){return x.trim();});
+      return {description:parts[0]||'',amount:num(parts[1]),
+        type:BACKCHARGE_TYPES.indexOf(parts[2])>=0?parts[2]:'أخرى'};});}
+function backchargesText(list){
+  return parseBackcharges(list).map(function(b){
+    return b.description+' | '+b.amount+' | '+b.type;}).join('\n');}
+function subMath(x){
+  var contract=num(x.contractValue),approved=num(x.approvedCumulative),
+    claimed=num(x.claimedCumulative);
+  var cap=(x.retentionCap===null||x.retentionCap===undefined||x.retentionCap==='')?null:num(x.retentionCap);
+  var retentionRaw=round2(approved*num(x.retentionPct)/100);
+  var retentionTotal=round2(cap===null?retentionRaw:Math.min(retentionRaw,cap));
+  var retentionReleased=num(x.retentionReleased);
+  var backcharges=parseBackcharges(x.backcharges);
+  var backTotal=round2(backcharges.reduce(function(a,b){return a+num(b.amount);},0));
+  var advancePaid=num(x.advancePaid),advanceRecovered=num(x.advanceRecovered),paid=num(x.paid);
+  var netCumulative=round2(approved-retentionTotal-advanceRecovered-backTotal);
+  var dueNow=round2(netCumulative-paid);
+  return {contract:contract,approved:approved,claimed:claimed,claimGap:round2(claimed-approved),
+    retentionPct:num(x.retentionPct),retentionCap:cap,retentionRaw:retentionRaw,
+    retentionTotal:retentionTotal,retentionReleased:round2(retentionReleased),
+    retentionHeld:round2(retentionTotal-retentionReleased),
+    advancePaid:advancePaid,advanceRecovered:advanceRecovered,
+    advanceBalance:round2(advancePaid-advanceRecovered),
+    backcharges:backcharges,backTotal:backTotal,paid:paid,
+    netCumulative:netCumulative,dueNow:dueNow,
+    remaining:round2(contract-approved),
+    progressPct:contract>0?approved/contract*100:0,
+    checkDiff:round2(approved-(paid+dueNow+retentionTotal+advanceRecovered+backTotal))};}
+function subFlags(x,asOf){
+  var m=subMath(x),flags=[];
+  if(m.approved>m.contract+0.005)flags.push('معتمد فوق قيمة العقد بمقدار '+(m.approved-m.contract).toFixed(2));
+  if(m.claimGap>0.005&&m.approved>0&&m.claimGap>m.approved*0.05)
+    flags.push('فجوة مطالبة موجبة كبيرة: المطالبة فوق المعتمد بمقدار '+m.claimGap.toFixed(2));
+  var rel=daysBetween(asOf,x.retentionReleaseDate);
+  if(m.retentionHeld>0.005&&rel!==null&&rel<=30)
+    flags.push(rel<0?'إفراج محتجز مستحق منذ '+(-rel)+' يوما والمحتجَز '+m.retentionHeld.toFixed(2)
+      :'إفراج محتجز قريب خلال '+rel+' يوما والمحتجَز '+m.retentionHeld.toFixed(2));
+  if(m.advancePaid>0&&m.progressPct>=50&&m.advanceRecovered/m.advancePaid*100<m.progressPct-20)
+    flags.push('مقدم لم يسترد بما يناسب التقدم: التقدم '+m.progressPct.toFixed(1)+'٪ والمسترد من المقدم '+(m.advanceRecovered/m.advancePaid*100).toFixed(1)+'٪');
+  if(m.dueNow<-0.005)flags.push('مدفوع فوق الصافي المستحق التراكمي بمقدار '+(-m.dueNow).toFixed(2));
+  return flags;}
+function categoryForecast(state,asOf,projectFilter){
+  var projects=(state.projects||[]).filter(function(p){return !projectFilter||projectFilter(p);});
+  var ids={};projects.forEach(function(p){ids[p.id]=p;});
+  var rows=(state.forecasts||[]).filter(function(f){return ids[f.projectId];}).map(function(f){
+    var committed=0,actual=0;
+    (state.costs||[]).forEach(function(c){
+      if(c.projectId===f.projectId&&c.category===f.category){
+        committed+=num(c.committed);actual+=num(c.actual);}});
+    committed=round2(committed);actual=round2(actual);
+    var budget=num(f.budget),etc=num(f.costToComplete);
+    var openCommitment=round2(Math.max(committed-actual,0));
+    var eac=round2(actual+etc),variance=round2(budget-eac);
+    var flags=[];
+    if(etc<openCommitment-0.005)flags.push('تكلفة الإتمام أقل من الالتزام المفتوح');
+    if(budget>0&&committed>budget+0.005)flags.push('الملتزم فوق الموازنة');
+    var age=daysBetween(f.updated,asOf);
+    if(!f.updated||age===null||age>35)flags.push('توقع قديم أكثر من 35 يوما أو بلا تاريخ تحديث');
+    if(!String(f.owner||'').trim()||!String(f.reason||'').trim())flags.push('توقع بلا مالك أو سبب تغيير');
+    return {forecast:f,project:ids[f.projectId],category:f.category,budget:budget,
+      committed:committed,actual:actual,openCommitment:openCommitment,etc:etc,eac:eac,
+      variance:variance,owner:f.owner||'',reason:f.reason||'',updated:f.updated||'',flags:flags};});
+  var summary=projects.map(function(p){
+    var mine=rows.filter(function(r){return r.project.id===p.id;});
+    var actual=0;(state.costs||[]).forEach(function(c){
+      if(c.projectId===p.id)actual+=num(c.actual);});
+    var projectEac=round2(actual+num(p.forecastETC));
+    var catEac=round2(mine.reduce(function(a,r){return a+r.eac;},0));
+    var boqBudget=0;(state.boq||[]).forEach(function(b){
+      if(b.projectId===p.id)boqBudget+=boqMath(b).budget;});
+    return {project:p,count:mine.length,catBudget:round2(mine.reduce(function(a,r){return a+r.budget;},0)),
+      catEac:catEac,projectEac:projectEac,boqBudget:round2(boqBudget),
+      diff:mine.length?round2(catEac-projectEac):0};});
+  var withForecast=summary.filter(function(x){return x.count>0;});
+  var totals={budget:round2(rows.reduce(function(a,r){return a+r.budget;},0)),
+    committed:round2(rows.reduce(function(a,r){return a+r.committed;},0)),
+    actual:round2(rows.reduce(function(a,r){return a+r.actual;},0)),
+    etc:round2(rows.reduce(function(a,r){return a+r.etc;},0)),
+    eac:round2(rows.reduce(function(a,r){return a+r.eac;},0)),
+    variance:round2(rows.reduce(function(a,r){return a+r.variance;},0)),
+    projectEac:round2(withForecast.reduce(function(a,x){return a+x.projectEac;},0)),
+    diff:round2(withForecast.reduce(function(a,x){return a+x.diff;},0)),
+    flagCount:rows.reduce(function(a,r){return a+r.flags.length;},0)};
+  return {rows:rows,summary:summary,totals:totals};}
 function computeProject(p,boq,certs,costs,method,asOf){
   boq=boq.filter(function(x){return x.projectId===p.id;});
   certs=certs.filter(function(x){return x.projectId===p.id;});
@@ -502,7 +647,11 @@ function computeAll(state,method,asOf,projectFilter){
   var t={contract:0,contractBase:0,variations:0,pipelineGross:0,boqValue:0,budgetCost:0,billed:0,retentionTotal:0,retentionReleased:0,retentionHeld:0,recovered:0,deductions:0,
     netCertified:0,collected:0,receivable:0,committed:0,actual:0,committedRemaining:0,
     advanceReceived:0,advanceBalance:0,storedMaterials:0,sovScheduled:0,sovVariance:0,sovBalanceToFinish:0,collectCheckDiff:0,etc:0,forecastFinal:0,earned:0,wip:0,overBilling:0,
-    earnedMargin:0,forecastMargin:0,byCat:{},aging:{'غير مستحق':0,'1–30':0,'31–60':0,'61–90':0,'أكثر من 90':0},retentionAging:{'غير مستحق':0,'1–30':0,'31–60':0,'61–90':0,'أكثر من 90':0}};
+    earnedMargin:0,forecastMargin:0,subContract:0,subApproved:0,subClaimed:0,subClaimGap:0,
+    subRetentionTotal:0,subRetentionReleased:0,subRetentionHeld:0,subAdvancePaid:0,
+    subAdvanceRecovered:0,subBackTotal:0,subPaid:0,subNetCumulative:0,subDueNow:0,
+    subRemaining:0,subCheckDiff:0,fcBudget:0,fcEtc:0,fcEac:0,fcVariance:0,fcProjectEac:0,fcDiff:0,
+    byCat:{},aging:{'غير مستحق':0,'1–30':0,'31–60':0,'61–90':0,'أكثر من 90':0},retentionAging:{'غير مستحق':0,'1–30':0,'31–60':0,'61–90':0,'أكثر من 90':0}};
   CATEGORIES.forEach(function(c){t.byCat[c]={committed:0,actual:0};});
   rows.forEach(function(r){Object.keys(t).forEach(function(k){
       if(typeof t[k]==='number')t[k]=round2(t[k]+num(r[k]));});
@@ -513,6 +662,23 @@ function computeAll(state,method,asOf,projectFilter){
   t.earnedMarginPct=t.earned>0?t.earnedMargin/t.earned*100:0;
   t.forecastMarginPct=t.contract>0?t.forecastMargin/t.contract*100:0;
   t.physicalPct=t.boqValue>0?rows.reduce(function(s,r){return s+r.boqEarned;},0)/t.boqValue*100:0;
+  var subRows=(state.subcontracts||[]).filter(function(x){
+    return rows.some(function(r){return r.project.id===x.projectId;});});
+  subRows.forEach(function(x){var m=subMath(x);
+    t.subContract=round2(t.subContract+m.contract);t.subApproved=round2(t.subApproved+m.approved);
+    t.subClaimed=round2(t.subClaimed+m.claimed);t.subClaimGap=round2(t.subClaimGap+m.claimGap);
+    t.subRetentionTotal=round2(t.subRetentionTotal+m.retentionTotal);
+    t.subRetentionReleased=round2(t.subRetentionReleased+m.retentionReleased);
+    t.subRetentionHeld=round2(t.subRetentionHeld+m.retentionHeld);
+    t.subAdvancePaid=round2(t.subAdvancePaid+m.advancePaid);
+    t.subAdvanceRecovered=round2(t.subAdvanceRecovered+m.advanceRecovered);
+    t.subBackTotal=round2(t.subBackTotal+m.backTotal);t.subPaid=round2(t.subPaid+m.paid);
+    t.subNetCumulative=round2(t.subNetCumulative+m.netCumulative);
+    t.subDueNow=round2(t.subDueNow+m.dueNow);t.subRemaining=round2(t.subRemaining+m.remaining);
+    t.subCheckDiff=round2(t.subCheckDiff+m.checkDiff);});
+  var fc=categoryForecast(state,asOf,projectFilter);
+  t.fcBudget=fc.totals.budget;t.fcEtc=fc.totals.etc;t.fcEac=fc.totals.eac;
+  t.fcVariance=fc.totals.variance;t.fcProjectEac=fc.totals.projectEac;t.fcDiff=fc.totals.diff;
   var certReceivable=0;
   rows.forEach(function(r){state.certs.filter(function(c){return c.projectId===r.project.id&&isCountableCert(c);})
     .forEach(function(c){certReceivable+=certMath(c,r.project).receivable;});});
@@ -528,13 +694,15 @@ function computeAll(state,method,asOf,projectFilter){
     {label:'التكلفة النهائية المتوقعة − التكلفة الفعلية − التكلفة المتبقية لإتمام العمل',diff:round2(t.forecastFinal-t.actual-t.etc)},
     {label:'مستحقات المشاريع − مستحقات المستخلصات',diff:round2(t.receivable-certReceivable)},
     {label:'فحص التحصيل: المفوتر − المبلغ المحصل − المستحق − إجمالي الاحتفاظ − الاسترداد − الخصومات الأخرى',diff:round2(t.billed-t.collected-t.receivable-t.retentionTotal-t.recovered-t.deductions)},
-    {label:'جدول القيم: قيمة البنود − الإيراد المكتسب من المقايسة − المتبقي لإتمام البنود',diff:round2(t.sovScheduled-rows.reduce(function(s2,r){return s2+r.boqEarned;},0)-t.sovBalanceToFinish)}];
+    {label:'جدول القيم: قيمة البنود − الإيراد المكتسب من المقايسة − المتبقي لإتمام البنود',diff:round2(t.sovScheduled-rows.reduce(function(s2,r){return s2+r.boqEarned;},0)-t.sovBalanceToFinish)},
+    {label:'عقود الباطن: المعتمد − المدفوع − المستحق الحالي − المحتجز الإجمالي − مسترد المقدم − الخصومات على الحساب',diff:t.subCheckDiff},
+    {label:'توقع الفئات المعلن: مجموع EAC الفئات المسجلة − EAC المشاريع التي لها توقع فئات (فرق معلن لا يخفى)',diff:t.fcDiff}];
   return {rows:rows,totals:t,checks:checks};
 }
 function csvEscape(v){var s=String(v==null?'':v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function toCSV(state){
   var lines=[CSV_HEADER.join(',')];
-  var DATE_KEYS={start_date:1,end_date:1,date:1,due_date:1,retention_release_date:1};
+  var DATE_KEYS={start_date:1,end_date:1,date:1,due_date:1,retention_release_date:1,forecast_updated:1};
   function row(o){lines.push(CSV_HEADER.map(function(h){return csvEscape(DATE_KEYS[h]?fmtDate(o[h]):o[h]);}).join(','));}
   state.projects.forEach(function(p){row({record_type:'project',id:p.id,code:p.code,name:p.name,client:p.client,
     location:p.location,status:p.status,contract_value:p.contractValue,start_date:p.start,end_date:p.end,
@@ -548,6 +716,17 @@ function toCSV(state){
     collected:c.collected,due_date:c.dueDate,cert_status:c.status||'مصدق'});});
   state.costs.forEach(function(x){row({record_type:'cost',id:x.id,project_id:x.projectId,date:x.date,
     category:x.category,description:x.description,supplier:x.supplier,committed:x.committed,actual:x.actual});});
+  (state.subcontracts||[]).forEach(function(x){row({record_type:'subcontract',id:x.id,project_id:x.projectId,
+    code:x.code,status:x.status,contract_value:x.contractValue,retention_pct:x.retentionPct,
+    retention_released:num(x.retentionReleased),retention_release_date:x.retentionReleaseDate||'',
+    subcontractor:x.subcontractor,scope:x.scope,approved_cumulative:x.approvedCumulative,
+    claimed_cumulative:x.claimedCumulative,
+    retention_cap:(x.retentionCap===null||x.retentionCap===undefined)?'':x.retentionCap,
+    advance_paid:x.advancePaid,advance_recovered:x.advanceRecovered,
+    backcharges_json:JSON.stringify(parseBackcharges(x.backcharges)),paid:x.paid});});
+  (state.forecasts||[]).forEach(function(x){row({record_type:'forecast',id:x.id,project_id:x.projectId,
+    category:x.category,forecast_budget:x.budget,cost_to_complete:x.costToComplete,
+    forecast_owner:x.owner||'',forecast_reason:x.reason||'',forecast_updated:x.updated||''});});
   return '\ufeff'+lines.join('\r\n')+'\r\n';
 }
 function parseCSVRows(text){
@@ -572,7 +751,7 @@ function parseCSV(text){
   if(rows.length<2)throw new Error('ملف CSV فارغ أو لا توجد فيه صفوف بيانات.');
   var head=rows[0].map(function(h){return h.trim();});
   if(head.indexOf('record_type')<0)throw new Error('عمود نوع البيانات (record_type) مفقود من الصف الأول.');
-  var state={projects:[],boq:[],certs:[],costs:[]};
+  var state={projects:[],boq:[],certs:[],costs:[],subcontracts:[],forecasts:[]};
   rows.slice(1).forEach(function(r){
     var o={};head.forEach(function(h,i){o[h]=(r[i]==null?'':r[i]).trim();});
     if(o.record_type==='project')state.projects.push({id:o.id,code:o.code,name:o.name,client:o.client,
@@ -587,6 +766,19 @@ function parseCSV(text){
     else if(o.record_type==='cost')state.costs.push({id:o.id,projectId:o.project_id,date:parseDateLoose(o.date),
       category:o.category||'أخرى',description:o.description,supplier:o.supplier,
       committed:num(o.committed),actual:num(o.actual)});
+    else if(o.record_type==='subcontract')state.subcontracts.push({id:o.id,projectId:o.project_id,code:o.code,
+      subcontractor:o.subcontractor,scope:o.scope,status:o.status||'جارٍ',
+      contractValue:num(o.contract_value),approvedCumulative:num(o.approved_cumulative),
+      claimedCumulative:num(o.claimed_cumulative),retentionPct:num(o.retention_pct),
+      retentionCap:(o.retention_cap===''||o.retention_cap===undefined)?null:num(o.retention_cap),
+      retentionReleased:num(o.retention_released),
+      retentionReleaseDate:parseDateLoose(o.retention_release_date)||'',
+      advancePaid:num(o.advance_paid),advanceRecovered:num(o.advance_recovered),
+      backcharges:parseBackcharges(o.backcharges_json),paid:num(o.paid)});
+    else if(o.record_type==='forecast')state.forecasts.push({id:o.id,projectId:o.project_id,
+      category:o.category||'أخرى',budget:num(o.forecast_budget),
+      costToComplete:num(o.cost_to_complete),owner:o.forecast_owner||'',
+      reason:o.forecast_reason||'',updated:parseDateLoose(o.forecast_updated)||''});
   });
   if(!state.projects.length)throw new Error('لا توجد مشاريع في الملف');
   return state;
@@ -651,12 +843,38 @@ function seedData(){
   P.forEach(function(x){x.variations=0;x.retentionReleased=0;x.retentionReleaseDate='';});
   certs.forEach(function(c){c.status='مصدق';});
   boq.forEach(function(b,i){b.storedMaterials=(i%5===0)?250000:(i%5===2)?120000:0;});
-  return {version:3,mode:'sample',projects:P,boq:boq,certs:certs,costs:costs,lockedMonths:[]};
+  var SUB=[
+    ['s1','p1','SUB-01','مقاول باطن كهروميكانيكا SAMPLE','أعمال كهروميكانيكا SAMPLE','جارٍ',3400000,2600000,2850000,10,300000,0,20,340000,260000,[['خامات مصروفة SAMPLE',45000,'خامات'],['غرامة تأخير SAMPLE',10000,'غرامة']],1900000],
+    ['s2','p2','SUB-02','مقاول باطن واجهات SAMPLE','واجهات وألواح عزل SAMPLE','جارٍ',3200000,2750000,2750000,5,100000,0,90,320000,275000,[['إصلاح عيوب SAMPLE',30000,'إصلاح']],2200000],
+    ['s3','p3','SUB-03','مقاول باطن نجارة وتكييف SAMPLE','نجارة وتكييف SAMPLE','جارٍ',2300000,1720000,1900000,10,null,0,-5,230000,172000,[['خامات مصروفة SAMPLE',20000,'خامات'],['خصم أخرى SAMPLE',5000,'أخرى']],1250000],
+    ['s4','p4','SUB-04','مقاول باطن صرف SAMPLE','أعمال صرف SAMPLE','جارٍ',2600000,1700000,1700000,5,null,0,180,260000,170000,[['غرامة SAMPLE',15000,'غرامة']],1350000],
+    ['s5','p5','SUB-05','مقاول باطن كهروميكانيكا SAMPLE','كهروميكانيكا SAMPLE','مكتمل',2300000,2000000,2000000,5,null,100000,-10,230000,230000,[],1670000],
+    ['s6','p6','SUB-06','مقاول باطن عزل SAMPLE','أعمال عزل SAMPLE','متوقف',200000,100000,130000,10,null,0,60,20000,5000,[['خصم أخرى SAMPLE',2000,'أخرى']],70000]];
+  var subcontracts=SUB.map(function(r){return {id:r[0],projectId:r[1],code:r[2],subcontractor:r[3],
+    scope:r[4],status:r[5],contractValue:r[6],approvedCumulative:r[7],claimedCumulative:r[8],
+    retentionPct:r[9],retentionCap:r[10],retentionReleased:r[11],
+    retentionReleaseDate:offsetDate(r[12]),advancePaid:r[13],advanceRecovered:r[14],
+    backcharges:r[15].map(function(b){return {description:b[0],amount:b[1],type:b[2]};}),paid:r[16]};});
+  var FC={
+    p1:[[20000000,9500000],[8000000,4200000],[3500000,1800000],[7000000,4600000],[2855000,900000]],
+    p2:[[11000000,4200000],[4500000,2000000],[2500000,1100000],[4200000,2200000],[698000,300000]],
+    p3:[[7000000,3000000],[3400000,1600000],[1000000,500000],[4000000,2100000],[660000,200000]],
+    p4:[[28000000,18000000],[12000000,8000000],[9000000,6500000],[11000000,8500000],[2400000,1500000]],
+    p5:[[5500000,0],[2350000,0],[850000,0],[1850000,0],[188000,0]],
+    p6:[[3200000,2800000],[1800000,1700000],[1200000,1100000],[1700000,2000000],[400000,300000]]};
+  var forecasts=[],fi=0;
+  Object.keys(FC).forEach(function(pid){FC[pid].forEach(function(pair,ci){fi++;
+    forecasts.push({id:'f'+fi,projectId:pid,category:CATEGORIES[ci],budget:pair[0],
+      costToComplete:pair[1],owner:'محاسب المشروع SAMPLE',
+      reason:'تحديث دوري لتوقع الإتمام SAMPLE',
+      updated:offsetDate((pid==='p4'&&ci===2)?-50:-(5+ci*3))});});});
+  return {version:4,mode:'sample',projects:P,boq:boq,certs:certs,costs:costs,
+    subcontracts:subcontracts,forecasts:forecasts,lockedMonths:[]};
 }
 
 /* ===== v2 real-use: validation, import, backup, reports (pure) ===== */
-var ENTITIES=['projects','boq','certs','costs'];
-function emptyState(){return {version:3,mode:'empty',projects:[],boq:[],certs:[],costs:[],lockedMonths:[]};}
+var ENTITIES=['projects','boq','certs','costs','subcontracts','forecasts'];
+function emptyState(){return {version:4,mode:'empty',projects:[],boq:[],certs:[],costs:[],subcontracts:[],forecasts:[],lockedMonths:[]};}
 function normalizeState(saved){
   if(!saved||!Array.isArray(saved.projects))return null;
   var st=emptyState();
@@ -667,6 +885,21 @@ function normalizeState(saved){
     if(x.retentionReleaseDate===undefined)x.retentionReleaseDate='';});
   st.certs.forEach(function(c){if(!c.status)c.status='مصدق';});
   st.boq.forEach(function(b){if(b.storedMaterials===undefined)b.storedMaterials=0;});
+  st.subcontracts.forEach(function(x){
+    if(x.retentionCap===undefined||x.retentionCap==='')x.retentionCap=null;
+    if(x.retentionReleased===undefined)x.retentionReleased=0;
+    if(x.retentionReleaseDate===undefined)x.retentionReleaseDate='';
+    x.backcharges=parseBackcharges(x.backcharges);
+    ['contractValue','approvedCumulative','claimedCumulative','retentionPct','advancePaid',
+     'advanceRecovered','paid'].forEach(function(k){if(x[k]===undefined)x[k]=0;});
+    if(!x.status)x.status='جارٍ';});
+  st.forecasts.forEach(function(x){
+    if(x.budget===undefined)x.budget=0;
+    if(x.costToComplete===undefined)x.costToComplete=0;
+    if(x.owner===undefined)x.owner='';
+    if(x.reason===undefined)x.reason='';
+    if(x.updated===undefined)x.updated='';});
+  st.version=4;
   st.lockedMonths=Array.isArray(saved.lockedMonths)?
     saved.lockedMonths.filter(function(m){return /^\d{4}-(0[1-9]|1[0-2])$/.test(m);}):[];
   var hasData=ENTITIES.some(function(e){return st[e].length;});
@@ -757,11 +990,54 @@ function validateCost(state,x,selfId){var e=[];
   if(isValidDateStr(x.date)&&isMonthLocked(state.lockedMonths,x.date.slice(0,7)))
     e.push('شهر '+fmtMonth(x.date.slice(0,7))+' مقفل، فك القفل أولًا');
   return e;}
+function validateSubcontract(state,x,selfId){var e=[];
+  if(!projectById(state,x.projectId))e.push('المشروع غير موجود، تأكد من كود المشروع: '+x.projectId);
+  reqText(e,x.code,'كود عقد الباطن');
+  dupIn(e,state.subcontracts||[],x.code,selfId,'كود عقد الباطن مكرر في هذا المشروع',
+    function(y){return y.projectId===x.projectId;});
+  reqText(e,x.subcontractor,'اسم مقاول الباطن');reqText(e,x.scope,'نطاق الأعمال');
+  if(SUB_STATUSES.indexOf(x.status)<0)e.push('حالة عقد الباطن غير معروفة، اختر حالة من القائمة');
+  nonNeg(e,x.contractValue,'قيمة عقد الباطن');
+  nonNeg(e,x.approvedCumulative,'الأعمال المعتمدة التراكمية');
+  nonNeg(e,x.claimedCumulative,'مطالبة المقاول التراكمية');
+  if(!(Number(x.retentionPct)>=0&&Number(x.retentionPct)<=100))
+    e.push('نسبة المحتجز يجب أن تكون بين 0 و100٪');
+  if(x.retentionCap!==null&&x.retentionCap!==undefined&&x.retentionCap!=='')
+    nonNeg(e,x.retentionCap,'سقف المحتجز');
+  nonNeg(e,x.retentionReleased||0,'المحتجز المفرج عنه');
+  nonNeg(e,x.advancePaid,'المقدم المدفوع لمقاول الباطن');
+  nonNeg(e,x.advanceRecovered,'المسترد من مقدم الباطن');
+  nonNeg(e,x.paid,'المدفوع لمقاول الباطن');
+  if(x.retentionReleaseDate&&!isValidDateStr(x.retentionReleaseDate))
+    e.push('تاريخ إفراج المحتجز غير صحيح، اكتبه بصيغة يوم/شهر/سنة');
+  (Array.isArray(x.backcharges)?x.backcharges:parseBackcharges(x.backcharges)).forEach(function(b,i){
+    if(!String(b.description||'').trim())e.push('خصم على الحساب رقم '+(i+1)+' بلا وصف');
+    if(!(Number(b.amount)>=0))e.push('مبلغ خصم على الحساب رقم '+(i+1)+' لا يجوز أن يكون سالبا');
+    if(BACKCHARGE_TYPES.indexOf(b.type)<0)e.push('نوع خصم على الحساب رقم '+(i+1)+' غير معروف');});
+  if(!e.length){var m=subMath(x);
+    if(num(x.retentionReleased)>m.retentionTotal+0.005)
+      e.push('المحتجز المفرج عنه لا يجوز أن يتجاوز المحتجز الإجمالي ('+m.retentionTotal+')');
+    if(num(x.advanceRecovered)>num(x.advancePaid)+0.005)
+      e.push('المسترد من المقدم لا يجوز أن يتجاوز المقدم المدفوع ('+num(x.advancePaid)+')');}
+  return e;}
+function validateForecast(state,x,selfId){var e=[];
+  if(!projectById(state,x.projectId))e.push('المشروع غير موجود، تأكد من كود المشروع: '+x.projectId);
+  if(CATEGORIES.indexOf(x.category)<0)e.push('فئة التكلفة غير معروفة، اختر فئة من القائمة');
+  if((state.forecasts||[]).some(function(y){return y.id!==selfId&&
+      y.projectId===x.projectId&&y.category===x.category;}))
+    e.push('يوجد توقع مسجل لهذا المشروع وهذه الفئة من قبل، عدل السجل الموجود');
+  nonNeg(e,x.budget,'موازنة الفئة');
+  nonNeg(e,x.costToComplete,'تكلفة الإتمام');
+  if(x.updated&&!isValidDateStr(x.updated))
+    e.push('تاريخ تحديث التوقع غير صحيح، اكتبه بصيغة يوم/شهر/سنة');
+  return e;}
 function validateEntity(state,entity,obj,selfId){
   if(entity==='projects')return validateProject(state,obj,selfId);
   if(entity==='boq')return validateBoq(state,obj,selfId);
   if(entity==='certs')return validateCert(state,obj,selfId);
   if(entity==='costs')return validateCost(state,obj,selfId);
+  if(entity==='subcontracts')return validateSubcontract(state,obj,selfId);
+  if(entity==='forecasts')return validateForecast(state,obj,selfId);
   return ['نوع البيانات غير معروف'];}
 function canTransition(from,to){return CERT_STATUSES.indexOf(to)>=CERT_STATUSES.indexOf(from);}
 function advanceSchedule(state,projectId){
@@ -870,7 +1146,26 @@ var HEADER_MAP={recordtype:'recordType',النوع:'recordType',نوعالسجل
   الخصوماتالأخرى:'deductions',collectedamount:'collected',المبلغالمحصل:'collected',
   costcategory:'category',فئةالتكلفة:'category',suppliername:'supplier',
   الموردأوالجهة:'supplier',committedamount:'committed',المبلغالملتزمبه:'committed',
-  actualamount:'actual',المبلغالفعلي:'actual',projectstatus:'status',حالةالمشروع:'status'};
+  actualamount:'actual',المبلغالفعلي:'actual',projectstatus:'status',حالةالمشروع:'status',
+  subcontractor:'subcontractor',مقاولباطن:'subcontractor',اسمالمقاول:'subcontractor',
+  scope:'scope',نطاقالأعمال:'scope',النطاق:'scope',
+  approvedcumulative:'approvedCumulative',أعمالمعتمدةتراكمية:'approvedCumulative',المعتمدالتراكمي:'approvedCumulative',
+  claimedcumulative:'claimedCumulative',مطالبةالمقاول:'claimedCumulative',المطالبةالتراكمية:'claimedCumulative',
+  retentioncap:'retentionCap',سقفالمحتجز:'retentionCap',
+  advancepaid:'advancePaid',مقدممدفوع:'advancePaid',المقدمالمدفوع:'advancePaid',
+  advancerecovered:'advanceRecovered',مستردالمقدم:'advanceRecovered',المستردمنالمقدم:'advanceRecovered',
+  backchargesjson:'backchargesJson',backcharges:'backchargesJson',خصوماتعلىالحساب:'backchargesJson',
+  paid:'paid',المدفوع:'paid',مدفوعللمقاول:'paid',
+  forecastbudget:'forecastBudget',موازنةالفئة:'forecastBudget',budget:'forecastBudget',الموازنة:'forecastBudget',
+  costtocomplete:'costToComplete',تكلفةالإتمام:'costToComplete',etcفئة:'costToComplete',
+  forecastowner:'forecastOwner',مالكالتوقع:'forecastOwner',
+  forecastreason:'forecastReason',سببالتغيير:'forecastReason',سبب:'forecastReason',
+  forecastupdated:'forecastUpdated',تاريخالتحديث:'forecastUpdated',آخرتحديث:'forecastUpdated',
+  subcontractcode:'code',كودعقدالباطن:'code',substatus:'status',حالةعقدالباطن:'status',
+  subcontractvalue:'contractValue',قيمةعقدالباطن:'contractValue',
+  subretentionpct:'retentionPct',نسبةالمحتجز:'retentionPct',
+  subretentionreleased:'retentionReleased',محتجزمفرجعنه:'retentionReleased',
+  subreleasedate:'retentionReleaseDate',تاريخإفراجالمحتجز:'retentionReleaseDate'};
 function normalizeHeader(h){return arDigits(String(h===null||h===undefined?"":h))
   .replace(/^\uFEFF/,"").trim().toLowerCase()
   .replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
@@ -883,22 +1178,28 @@ function mapHeaders(row){var map={};
   return map;}
 var ENTITY_ALIASES={project:'projects',projects:'projects',مشروع:'projects',مشاريع:'projects',
   boq:'boq',مقايسة:'boq',بند:'boq',certificate:'certs',certificates:'certs',cert:'certs',
-  مستخلص:'certs',مستخلصات:'certs',cost:'costs',costs:'costs',تكلفة:'costs',تكاليف:'costs'};
+  مستخلص:'certs',مستخلصات:'certs',cost:'costs',costs:'costs',تكلفة:'costs',تكاليف:'costs',
+  subcontract:'subcontracts',subcontracts:'subcontracts',عقدباطن:'subcontracts',عقودباطن:'subcontracts',
+  مقاولباطن:'subcontracts',forecast:'forecasts',forecasts:'forecasts',توقع:'forecasts',
+  توقعفئة:'forecasts',توقعفئات:'forecasts'};
 (function(){var m={};Object.keys(ENTITY_ALIASES).forEach(function(k){m[normalizeHeader(k)]=ENTITY_ALIASES[k];});ENTITY_ALIASES=m;})();
-var ENTITY_AR={projects:'المشاريع',boq:'بنود المقايسة',certs:'المستخلصات',costs:'التكاليف والالتزامات'};
+var ENTITY_AR={projects:'المشاريع',boq:'بنود المقايسة',certs:'المستخلصات',costs:'التكاليف والالتزامات',subcontracts:'عقود مقاولي الباطن',forecasts:'توقع التكلفة حسب الفئة'};
 var NUM_FIELDS={contractValue:1,variations:1,retentionPct:1,advanceReceived:1,forecastETC:1,
   retentionReleased:1,qty:1,rate:1,costRate:1,pctComplete:1,storedMaterials:1,gross:1,advanceRecovery:1,
-  deductions:1,collected:1,committed:1,actual:1};
-var DATE_FIELDS={start:1,end:1,date:1,dueDate:1,retentionReleaseDate:1};
+  deductions:1,collected:1,committed:1,actual:1,approvedCumulative:1,claimedCumulative:1,
+  retentionCap:1,advancePaid:1,advanceRecovered:1,paid:1,forecastBudget:1,costToComplete:1};
+var DATE_FIELDS={start:1,end:1,date:1,dueDate:1,retentionReleaseDate:1,forecastUpdated:1};
 function detectEntity(map){
   if(map.recordType!==undefined)return 'mixed';
+  if(map.subcontractor!==undefined||map.approvedCumulative!==undefined)return 'subcontracts';
+  if(map.costToComplete!==undefined||map.forecastBudget!==undefined)return 'forecasts';
   if(map.contractValue!==undefined)return 'projects';
   if(map.gross!==undefined)return 'certs';
   if(map.committed!==undefined||map.actual!==undefined)return 'costs';
   if(map.qty!==undefined&&map.rate!==undefined)return 'boq';
   return null;}
 function importSheets(sheets,lockedMonths,baseState){
-  var out={projects:[],boq:[],certs:[],costs:[],errors:[],warnings:[],found:{}};
+  var out={projects:[],boq:[],certs:[],costs:[],subcontracts:[],forecasts:[],errors:[],warnings:[],found:{}};
   var pending=[];
   var prepared=(sheets||[]).map(function(rows,si){
     if(!rows||!rows.length)return null;
@@ -921,7 +1222,7 @@ function importSheets(sheets,lockedMonths,baseState){
       if(!row.some(function(c){return String(c===null||c===undefined?'':c).trim()!=='';}))continue;
       var rawType=String(get(row,'recordType')||'').trim();
       var entity=rawType?ENTITY_ALIASES[normalizeHeader(rawType)]:(sheetEntity==='mixed'?null:sheetEntity);
-      if(!entity){out.errors.push('ورقة '+(si+1)+' صف '+rowNo+': نوع البيانات غير معروف: «'+rawType+'». اكتب نوعًا صحيحًا مثل: مشروع، بند مقايسة، مستخلص، تكلفة.');continue;}
+      if(!entity){out.errors.push('ورقة '+(si+1)+' صف '+rowNo+': نوع البيانات غير معروف: «'+rawType+'». اكتب نوعًا صحيحًا مثل: مشروع، بند مقايسة، مستخلص، تكلفة، عقد باطن، توقع فئة.');continue;}
       var obj={id:String(get(row,'id')||'').trim()||(entity.slice(0,2).toUpperCase()+'-IMP-'+si+'-'+rowNo)};
       var badDates=[];
       Object.keys(map).forEach(function(k){
@@ -939,19 +1240,31 @@ function importSheets(sheets,lockedMonths,baseState){
       var keep={projects:['id','code','name','client','location','status','contractValue','variations','start','end','retentionPct','advanceReceived','retentionReleased','retentionReleaseDate','forecastETC'],
         boq:['id','projectId','code','description','unit','qty','rate','costRate','pctComplete','storedMaterials'],
         certs:['id','projectId','code','status','date','dueDate','gross','advanceRecovery','deductions','collected'],
-        costs:['id','projectId','date','category','description','supplier','committed','actual']}[entity];
+        costs:['id','projectId','date','category','description','supplier','committed','actual'],
+        subcontracts:['id','projectId','code','subcontractor','scope','status','contractValue','approvedCumulative','claimedCumulative','retentionPct','retentionCap','retentionReleased','retentionReleaseDate','advancePaid','advanceRecovered','backchargesJson','paid'],
+        forecasts:['id','projectId','category','forecastBudget','costToComplete','forecastOwner','forecastReason','forecastUpdated']}[entity];
       Object.keys(obj).forEach(function(k){if(keep.indexOf(k)<0)delete obj[k];});
       pending.push({entity:entity,obj:obj,sheet:si+1,row:rowNo});
     }});
-  var order={projects:0,boq:1,certs:2,costs:3};
+  var order={projects:0,boq:1,certs:2,costs:3,subcontracts:4,forecasts:5};
   pending.sort(function(a,b){return order[a.entity]-order[b.entity];});
   var baseProjects=(baseState&&baseState.projects)||[];
   pending.forEach(function(item){
     var entity=item.entity,obj=item.obj;
     var defaults={variations:0,retentionReleased:0,forecastETC:0,advanceReceived:0,
-      advanceRecovery:0,deductions:0,collected:0,committed:0,actual:0,storedMaterials:0};
+      advanceRecovery:0,deductions:0,collected:0,committed:0,actual:0,storedMaterials:0,
+      approvedCumulative:0,claimedCumulative:0,advancePaid:0,advanceRecovered:0,paid:0};
     Object.keys(defaults).forEach(function(k){if(obj[k]===null||obj[k]===undefined)obj[k]=defaults[k];});
-    var missing=Object.keys(obj).some(function(k){return NUM_FIELDS[k]&&obj[k]===null;});
+    if(entity==='subcontracts'){
+      obj.backcharges=parseBackcharges(obj.backchargesJson);delete obj.backchargesJson;
+      if(!obj.status)obj.status='جارٍ';}
+    if(entity==='forecasts'){
+      obj.budget=obj.forecastBudget;delete obj.forecastBudget;
+      obj.owner=obj.forecastOwner||'';delete obj.forecastOwner;
+      obj.reason=obj.forecastReason||'';delete obj.forecastReason;
+      obj.updated=obj.forecastUpdated||'';delete obj.forecastUpdated;}
+    var missing=Object.keys(obj).some(function(k){
+      return NUM_FIELDS[k]&&k!=='retentionCap'&&obj[k]===null;});
     if(missing){out.errors.push('ورقة '+item.sheet+' صف '+item.row+' ('+entity+'): توجد قيمة رقمية مطلوبة فارغة أو مكتوبة بصيغة غير مفهومة. راجع الأرقام في هذا الصف');return;}
     if(entity!=='projects'){
       var known=out.projects.concat(baseProjects);
@@ -961,6 +1274,7 @@ function importSheets(sheets,lockedMonths,baseState){
     var probe=emptyState();
     probe.projects=out.projects.length?out.projects:baseProjects.slice();
     probe.boq=out.boq;probe.certs=out.certs;probe.costs=out.costs;
+    probe.subcontracts=out.subcontracts;probe.forecasts=out.forecasts;
     probe.lockedMonths=lockedMonths||[];
     var errs=validateEntity(probe,entity,obj,null);
     if(errs.length)out.errors.push('ورقة '+item.sheet+' صف '+item.row+' ('+ENTITY_AR[entity]+'): '+errs.join('؛ '));
@@ -970,7 +1284,7 @@ function importSheets(sheets,lockedMonths,baseState){
       out[entity].push(obj);out.found[entity]=true;}
   });
   return out;}
-function makeBackup(state){var b={app:'construction-job-costing',version:3,
+function makeBackup(state){var b={app:'construction-job-costing',version:4,
   exportedAt:new Date().toISOString(),mode:state.mode||'real',lockedMonths:state.lockedMonths||[]};
   ENTITIES.forEach(function(e){b[e]=state[e]||[];});return b;}
 function validateBackup(data){
@@ -979,12 +1293,15 @@ function validateBackup(data){
     return {ok:false,errors:['هذا الملف ليس نسخة احتياطية من هذا التطبيق (معمار) MI\'MAR.']};
   var st=normalizeState(data);
   if(!st)return {ok:false,errors:['النسخة الاحتياطية لا تحتوي على المشاريع والبيانات المطلوبة.']};
-  var errors=[];var acc={projects:[],boq:[],certs:[],costs:[]};
+  var errors=[];var acc={projects:[],boq:[],certs:[],costs:[],subcontracts:[],forecasts:[]};
   ENTITIES.forEach(function(entity){
     st[entity].forEach(function(raw,i){
       var obj=Object.assign({},raw);
       Object.keys(NUM_FIELDS).forEach(function(k){
-        if(obj[k]!==undefined&&obj[k]!=='')obj[k]=Number(obj[k]);});
+        if(obj[k]!==undefined&&obj[k]!==''&&obj[k]!==null)obj[k]=Number(obj[k]);});
+      if(entity==='forecasts'){obj.budget=Number(obj.budget||0);
+        obj.costToComplete=Number(obj.costToComplete||0);}
+      if(entity==='subcontracts')obj.backcharges=parseBackcharges(obj.backcharges);
       if(!obj.id)obj.id=entity.slice(0,2).toUpperCase()+'-'+(i+1);
       var probe=emptyState();ENTITIES.forEach(function(e){probe[e]=acc[e];});
       probe.lockedMonths=[];
@@ -1016,6 +1333,9 @@ function buildExcelXml(state,method,asOf){
      ['مبلغ الاحتفاظ المحتجز',t.retentionHeld],['رصيد الدفعات المقدمة',t.advanceBalance],
      ['إجمالي المبالغ الملتزم بها',t.committed],['التكلفة الفعلية',t.actual],['الالتزام المتبقي',t.committedRemaining],
      ['التكلفة النهائية المتوقعة',t.forecastFinal],['الهامش المتوقع عند إتمام المشاريع',t.forecastMargin],['قيمة المواد الموجودة بالموقع',t.storedMaterials],['فرق جدول القيم عن إجمالي العقود',t.sovVariance],['فرق فحص التحصيل',t.collectCheckDiff],
+     ['مستحق مقاولي الباطن الحالي',t.subDueNow],['محتجز باطن محتجَز',t.subRetentionHeld],
+     ['فجوة مطالبات الباطن',t.subClaimGap],['فرق فحص عقود الباطن',t.subCheckDiff],
+     ['EAC فئات التكلفة المسجلة',t.fcEac],['فرق توقع الفئات المعلن',t.fcDiff],
      ['شهور مقفلة',(state.lockedMonths||[]).map(fmtMonth).join('، ')]]},
    {name:'المشاريع والعقود',headers:['الكود','المشروع','العميل','الحالة','قيمة العقد الأصلية','أوامر التغيير المعتمدة','إجمالي العقد',
        'الإيراد المكتسب','المبلغ المفوتر','أعمال لم تفوتر بعد (WIP)','فوترة زائدة','التكلفة الفعلية','المبلغ الملتزم به','التكلفة النهائية المتوقعة','الهامش المتوقع','هامش ٪'],
@@ -1051,6 +1371,17 @@ function buildExcelXml(state,method,asOf){
      rows:res.rows.map(function(r){return [r.project.code+' - '+r.project.name,r.billed,r.collected,
        r.receivable,r.retentionTotal,r.retentionHeld,r.retentionReleased,r.recovered,r.deductions,
        r.collectCheckDiff,r.sovVariance];})},
+   {name:'عقود الباطن',headers:['المشروع','الكود','مقاول الباطن','النطاق','الحالة','قيمة العقد','معتمد تراكمي','مطالبة تراكمية','فجوة المطالبة','نسبة المحتجز %','سقف المحتجز','المحتجز الإجمالي','المفرج عنه','المحتجَز','تاريخ الإفراج المتوقع','مقدم مدفوع','مسترد مقدم','خصومات على الحساب','تفاصيل الخصومات','صافي مستحق تراكمي','مدفوع','مستحق حالي','متبقي العقد','فرق فحص الصفر'],
+     rows:(state.subcontracts||[]).map(function(x){var m=subMath(x);
+       return [pname(x.projectId),x.code,x.subcontractor,x.scope,x.status,m.contract,m.approved,
+         m.claimed,m.claimGap,m.retentionPct,m.retentionCap===null?'':m.retentionCap,
+         m.retentionTotal,m.retentionReleased,m.retentionHeld,x.retentionReleaseDate||'',
+         m.advancePaid,m.advanceRecovered,m.backTotal,backchargesText(m.backcharges),
+         m.netCumulative,m.paid,m.dueNow,m.remaining,m.checkDiff];})},
+   {name:'توقع الفئات',headers:['المشروع','الفئة','الموازنة','الملتزم','الفعلي','التزام مفتوح','تكلفة الإتمام','EAC','الفرق (موازنة - EAC)','مالك التوقع','سبب التغيير','تاريخ التحديث','أعلام'],
+     rows:categoryForecast(state,asOf).rows.map(function(r){
+       return [pname(r.project.id),r.category,r.budget,r.committed,r.actual,r.openCommitment,
+         r.etc,r.eac,r.variance,r.owner,r.reason,r.updated,r.flags.join('؛ ')];})},
    {name:'الفحوصات',headers:['الفحص','الفرق','الحالة'],
      rows:res.checks.map(function(c){return [c.label,c.diff,Math.abs(c.diff)<0.005?'مطابق':'يوجد فرق'];})},
    {name:'بيانات للاستيراد',headers:CSV_HEADER.slice(),rows:(function(){
@@ -1070,6 +1401,18 @@ function buildExcelXml(state,method,asOf){
      state.costs.forEach(function(x){push({record_type:'cost',id:x.id,project_id:x.projectId,date:x.date,
        category:x.category,description:x.description,supplier:x.supplier,
        committed:num(x.committed),actual:num(x.actual)});});
+     (state.subcontracts||[]).forEach(function(x){push({record_type:'subcontract',id:x.id,
+       project_id:x.projectId,code:x.code,status:x.status,contract_value:num(x.contractValue),
+       retention_pct:num(x.retentionPct),retention_released:num(x.retentionReleased),
+       retention_release_date:x.retentionReleaseDate||'',subcontractor:x.subcontractor,scope:x.scope,
+       approved_cumulative:num(x.approvedCumulative),claimed_cumulative:num(x.claimedCumulative),
+       retention_cap:(x.retentionCap===null||x.retentionCap===undefined)?'':num(x.retentionCap),
+       advance_paid:num(x.advancePaid),advance_recovered:num(x.advanceRecovered),
+       backcharges_json:JSON.stringify(parseBackcharges(x.backcharges)),paid:num(x.paid)});});
+     (state.forecasts||[]).forEach(function(x){push({record_type:'forecast',id:x.id,
+       project_id:x.projectId,category:x.category,forecast_budget:num(x.budget),
+       cost_to_complete:num(x.costToComplete),forecast_owner:x.owner||'',
+       forecast_reason:x.reason||'',forecast_updated:x.updated||''});});
      return all;})()}];
   var out='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'
     +'<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" '
@@ -1091,7 +1434,7 @@ function buildExcelXml(state,method,asOf){
       out+='<Column ss:Width="'+(w*7.5)+'"/>';});
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(sh.headers.length-1)
       +'" ss:StyleID="title"><Data ss:Type="String">'
-      +xmlEsc("معمار MI'MAR v3 - "+sh.name+' - حتى تاريخ '+fmtDate(asOf))+'</Data></Cell></Row>';
+      +xmlEsc("معمار MI'MAR v4 - "+sh.name+' - حتى تاريخ '+fmtDate(asOf))+'</Data></Cell></Row>';
     out+='<Row>'+sh.headers.map(function(hd){return '<Cell ss:StyleID="head"><Data ss:Type="String">'
       +xmlEsc(hd)+'</Data></Cell>';}).join('')+'</Row>';
     sh.rows.forEach(function(r,ri){out+='<Row>'+r.map(function(v){
@@ -1110,7 +1453,7 @@ function buildExcelXml(state,method,asOf){
   return out+'</Workbook>';}
 
 if(typeof module!=='undefined'&&module.exports){
-  module.exports={CATEGORIES:CATEGORIES,CERT_STATUSES:CERT_STATUSES,CSV_HEADER:CSV_HEADER,num:num,round2:round2,
+  module.exports={CATEGORIES:CATEGORIES,CERT_STATUSES:CERT_STATUSES,SUB_STATUSES:SUB_STATUSES,BACKCHARGE_TYPES:BACKCHARGE_TYPES,CSV_HEADER:CSV_HEADER,num:num,round2:round2,subMath:subMath,subFlags:subFlags,parseBackcharges:parseBackcharges,backchargesText:backchargesText,categoryForecast:categoryForecast,daysBetween:daysBetween,
     agingBucket:agingBucket,certMath:certMath,boqMath:boqMath,computeProject:computeProject,computeAll:computeAll,
     toCSV:toCSV,parseCSV:parseCSV,seedData:seedData,emptyState:emptyState,normalizeState:normalizeState,
     isCountableCert:isCountableCert,validateEntity:validateEntity,certWarnings:certWarnings,
@@ -1133,6 +1476,8 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
   function fmt(v){return num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function fmt0(v){return num(v).toLocaleString('en-US',{maximumFractionDigits:0});}
   function pct(v){return num(v).toFixed(1)+'٪';}
+  function sfmt(v){v=num(v);return (v>0?'+':'')+fmt(v);}
+  function spct(v){v=num(v);return (v>0?'+':'')+pct(v);}
   function save(){try{localStorage.setItem(LS,JSON.stringify({state:state,method:method}));}catch(e){}}
   function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');
     setTimeout(function(){t.classList.remove('show');},3200);}
@@ -1146,7 +1491,7 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     if(f.project&&p.id!==f.project)return false;
     if(f.status&&p.status!==f.status)return false;
     if(f.q){var hay=(p.code+' '+p.name+' '+p.client+' '+p.location).toLowerCase();
-      var child=state.boq.concat(state.certs,state.costs).some(function(x){
+      var child=state.boq.concat(state.certs,state.costs,state.subcontracts||[],state.forecasts||[]).some(function(x){
         return x.projectId===p.id&&JSON.stringify(x).toLowerCase().indexOf(f.q)>=0;});
       if(hay.indexOf(f.q)<0&&!child)return false;}
     return true;
@@ -1180,8 +1525,13 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
       ['مبالغ الاحتفاظ المحتجزة',fmt(t.retentionHeld),'تسترد حسب شروط كل عقد',''],
       ['رصيد الدفعات المقدمة',fmt(t.advanceBalance),'المستلم '+fmt0(t.advanceReceived)+' · الإجمالي المسترد '+fmt0(t.recovered),''],
       ['الفعلي / الملتزم به',fmt(t.actual),'الملتزم به '+fmt0(t.committed)+' · الالتزام المتبقي '+fmt0(t.committedRemaining),''],
-      ['الهامش المتوقع عند إتمام المشاريع',fmt(t.forecastMargin),pct(t.forecastMarginPct)+' من قيمة العقود · التكلفة النهائية المتوقعة: '+fmt0(t.forecastFinal),
-        t.forecastMargin<0?'bad':(t.forecastMarginPct<8?'warn':'good')]];
+      ['الهامش المتوقع عند إتمام المشاريع',sfmt(t.forecastMargin),spct(t.forecastMarginPct)+' من قيمة العقود · التكلفة النهائية المتوقعة: '+fmt0(t.forecastFinal),
+        t.forecastMargin<0?'bad':(t.forecastMarginPct<8?'warn':'good')],
+      ['مستحق مقاولي الباطن الحالي',fmt(t.subDueNow),'محتجز باطن محتجَز '+fmt0(t.subRetentionHeld)+' · مدفوع '+fmt0(t.subPaid),'warn'],
+      ['فجوة مطالبات الباطن',sfmt(t.subClaimGap),'مطالبة '+fmt0(t.subClaimed)+' مقابل معتمد '+fmt0(t.subApproved)+' · متبقي عقود الباطن '+fmt0(t.subRemaining),
+        t.subClaimGap>0?'warn':'good'],
+      ['EAC فئات التكلفة',fmt(t.fcEac),'فرق الموازنة '+sfmt(t.fcVariance)+' · فرق الفحص المعلن '+sfmt(t.fcDiff),
+        Math.abs(t.fcDiff)>0.005?'warn':'good']];
     $('kpis').innerHTML=kpis.map(function(k){
       return '<div class="kpi '+k[3]+'"><div class="t">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+
       '</div><div class="n">'+esc(k[2])+'</div></div>';}).join('');
@@ -1205,6 +1555,18 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
       if(r.storedMaterials>r.sovBalanceToFinish&&r.sovBalanceToFinish>=0)alerts.push(['warn',p.code+' '+p.name+': قيمة المواد الموجودة بالموقع '+fmt(r.storedMaterials)+' أكبر من المبلغ المتبقي لإتمام البنود في جدول القيم بمبلغ '+fmt(r.sovBalanceToFinish)+'.']);
       if(p.retentionReleaseDate&&p.retentionReleaseDate<=asOf&&r.retentionHeld>0)alerts.push(['warn',p.code+' '+p.name+': حان تاريخ الإفراج عن مبلغ الاحتفاظ المحتجز '+fmt(r.retentionHeld)+'.']);
     });
+    (state.subcontracts||[]).filter(function(x){return ids[x.projectId];}).forEach(function(x){
+      subFlags(x,asOf).forEach(function(fl){
+        alerts.push(['warn','عقد باطن '+x.code+' '+x.subcontractor+' ('+projectName(x.projectId)+'): '+fl+'.']);});});
+    var fcAlert=categoryForecast(state,asOf,function(p){return projectPass(p,f);});
+    var fcByProject={};
+    fcAlert.rows.forEach(function(r){if(r.flags.length){
+      fcByProject[r.project.code]=fcByProject[r.project.code]||[];
+      fcByProject[r.project.code].push(r.category+': '+r.flags.join('، '));}});
+    Object.keys(fcByProject).forEach(function(code){
+      alerts.push(['warn','توقع فئات '+code+': '+fcByProject[code].join(' · ')+'.']);});
+    if(Math.abs(t.fcDiff)>0.005)alerts.push(['warn','فرق توقع الفئات المعلن '+sfmt(t.fcDiff)+
+      ': مجموع EAC الفئات المسجلة لا يساوي EAC المشاريع التي لها توقع فئات، راجع اكتمال الفئات وأساس ETC.']);
     $('alerts').innerHTML=alerts.length?alerts.map(function(a){
       return '<div class="alert '+(a[0]==='bad'?'bad':'')+'">'+esc(a[1])+'</div>';}).join('')
       :'<div class="alert ok">لا توجد تنبيهات على المشاريع المعروضة بطريقة الحساب الحالية.</div>';
@@ -1312,6 +1674,56 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
         '</td><td class="num">'+fmt(cc.retentionTotal)+'</td><td class="num">'+fmt(cc.retentionHeld)+
         '</td><td class="num">'+fmt(cc.retentionReleased)+'</td><td class="num">'+fmt(cc.recovery)+
         '</td><td class="num">'+fmt(cc.deductions)+'</td><td class="num"><span class="pill '+(Math.abs(cc.diff)<0.005?'ok':'bad')+'">'+fmt(cc.diff)+'</span></td></tr>';}).join(''));
+    var subRows=(state.subcontracts||[]).filter(function(x){return ids[x.projectId]&&
+      (!f.q||JSON.stringify(x).toLowerCase().indexOf(f.q)>=0||projectName(x.projectId).toLowerCase().indexOf(f.q)>=0);});
+    table($('tblSubcontracts'),
+      ['المشروع','عقد الباطن','قيمة العقد','معتمد تراكمي','مطالبة تراكمية','فجوة المطالبة','المحتجز الإجمالي','المحتجَز','تاريخ الإفراج المتوقع','مقدم مدفوع / مسترد','خصومات على الحساب','صافي مستحق تراكمي','مدفوع','مستحق حالي','متبقي العقد','فحص الصفر','تنبيهات','إجراءات'],
+      subRows.map(function(x){var m=subMath(x);var fl=subFlags(x,asOf);
+        return '<tr><td>'+esc(projectName(x.projectId))+'</td>'+
+        '<td><b>'+esc(x.code)+'</b> '+esc(x.subcontractor)+'<br>'+esc(x.scope)+
+        '<br><span class="pill '+(x.status==='مكتمل'?'ok':x.status==='متوقف'?'bad':'warn')+'">'+esc(x.status)+'</span> <span class="pill">تقدم '+pct(m.progressPct)+'</span></td>'+
+        '<td class="num">'+fmt(m.contract)+'</td><td class="num">'+fmt(m.approved)+'</td>'+
+        '<td class="num">'+fmt(m.claimed)+'</td>'+
+        '<td class="num"><span class="'+(m.claimGap>0?'sign-neg':m.claimGap<0?'sign-plus':'')+'">'+sfmt(m.claimGap)+'</span></td>'+
+        '<td class="num">'+fmt(m.retentionTotal)+'<br><small>'+pct(m.retentionPct)+
+        (m.retentionCap===null?' بلا سقف':' بسقف '+fmt0(m.retentionCap))+' · مفرج '+fmt0(m.retentionReleased)+'</small></td>'+
+        '<td class="num"><b>'+fmt(m.retentionHeld)+'</b></td>'+
+        '<td class="num">'+esc(fmtDate(x.retentionReleaseDate||'—'))+'</td>'+
+        '<td class="num">'+fmt(m.advancePaid)+'<br>'+fmt(m.advanceRecovered)+'</td>'+
+        '<td class="num">'+fmt(m.backTotal)+(m.backcharges.length?'<br><small>'+
+          m.backcharges.map(function(b){return esc(b.description)+' '+fmt0(b.amount)+' ('+esc(b.type)+')';}).join('<br>')+'</small>':'')+'</td>'+
+        '<td class="num">'+fmt(m.netCumulative)+'</td><td class="num">'+fmt(m.paid)+'</td>'+
+        '<td class="num"><b>'+fmt(m.dueNow)+'</b></td><td class="num">'+fmt(m.remaining)+'</td>'+
+        '<td class="num"><span class="pill '+(Math.abs(m.checkDiff)<0.005?'ok':'bad')+'">'+fmt(m.checkDiff)+'</span></td>'+
+        '<td>'+(fl.length?fl.map(function(z){return '<span class="pill warn">'+esc(z)+'</span>';}).join(' '):'<span class="pill ok">لا تنبيه</span>')+'</td>'+
+        '<td>'+act('subcontract',x.id)+'</td></tr>';}).join(''));
+    var fcRes=categoryForecast(state,asOf,function(p){return projectPass(p,f);});
+    var fcRows=fcRes.rows.filter(function(r){
+      return (!f.category||r.category===f.category)&&
+      (!f.q||JSON.stringify(r.forecast).toLowerCase().indexOf(f.q)>=0||
+       projectName(r.project.id).toLowerCase().indexOf(f.q)>=0);});
+    var fcBody=fcRows.map(function(r){
+      return '<tr><td>'+esc(projectName(r.project.id))+'</td>'+
+      '<td><span class="pill">'+esc(r.category)+'</span></td>'+
+      '<td class="num">'+fmt(r.budget)+'</td><td class="num">'+fmt(r.committed)+'</td>'+
+      '<td class="num">'+fmt(r.actual)+'</td><td class="num">'+fmt(r.openCommitment)+'</td>'+
+      '<td class="num">'+fmt(r.etc)+'</td><td class="num"><b>'+fmt(r.eac)+'</b></td>'+
+      '<td class="num"><span class="'+(r.variance<0?'sign-neg':r.variance>0?'sign-plus':'')+'">'+sfmt(r.variance)+'</span></td>'+
+      '<td>'+esc(r.owner||'—')+'<br><small>'+esc(r.reason||'بلا سبب')+'</small></td>'+
+      '<td class="num">'+esc(fmtDate(r.updated||'—'))+'</td>'+
+      '<td>'+(r.flags.length?r.flags.map(function(z){return '<span class="pill warn">'+esc(z)+'</span>';}).join(' '):'<span class="pill ok">لا علم</span>')+'</td>'+
+      '<td>'+act('forecast',r.forecast.id)+'</td></tr>';}).join('');
+    fcRes.summary.forEach(function(sm){
+      if(f.category)return;
+      fcBody+='<tr><td colspan="2"><b>ملخص '+esc(sm.project.code)+'</b> · فئات مسجلة '+sm.count+
+        ' من 5 · موازنة تكلفة المقايسة الإجمالية '+fmt(sm.boqBudget)+
+        ' · EAC المشروع (فعلي + ETC) '+fmt(sm.projectEac)+
+        ' · فرق معلن (فئات − مشروع): <b>'+sfmt(sm.diff)+'</b></td>'+
+        '<td class="num"><b>'+fmt(sm.catBudget)+'</b></td><td colspan="4"></td>'+
+        '<td class="num"><b>'+fmt(sm.catEac)+'</b></td><td colspan="5"></td></tr>';});
+    table($('tblForecast'),
+      ['المشروع','الفئة','الموازنة','الملتزم','الفعلي','التزام مفتوح','تكلفة الإتمام','EAC','الفرق (موازنة − EAC)','مالك التوقع وسبب التغيير','تاريخ التحديث','أعلام','إجراءات'],
+      fcBody);
   }
   function refreshProjectFilter(){
     var cur=$('fProject').value;
@@ -1340,7 +1752,28 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     cost:{title:'تكلفة أو مبلغ ملتزم به',coll:'costs',fields:[
       ['projectId','المشروع','project'],['date','التاريخ','date'],
       ['category','الفئة','select',CATEGORIES],['description','الوصف','text'],['supplier','المورد أو الجهة','text'],
-      ['committed','إجمالي المبالغ الملتزم بها','number'],['actual','التكلفة الفعلية','number']]}
+      ['committed','إجمالي المبالغ الملتزم بها','number'],['actual','التكلفة الفعلية','number']]},
+    subcontract:{title:'عقد مقاول باطن',coll:'subcontracts',fields:[
+      ['projectId','المشروع','project'],['code','كود عقد الباطن','text'],
+      ['subcontractor','اسم مقاول الباطن','text'],['scope','نطاق الأعمال','text'],
+      ['status','الحالة','select',SUB_STATUSES],
+      ['contractValue','قيمة عقد الباطن (جنيه)','number'],
+      ['approvedCumulative','الأعمال المعتمدة تراكميا','number'],
+      ['claimedCumulative','مطالبة المقاول تراكميا','number'],
+      ['retentionPct','نسبة المحتجز %','number'],
+      ['retentionCap','سقف المحتجز (اختياري، اتركه فارغا إن لم يوجد)','number?'],
+      ['retentionReleased','المحتجز المفرج عنه','number'],
+      ['retentionReleaseDate','تاريخ إفراج المحتجز المتوقع','date?'],
+      ['advancePaid','المقدم المدفوع للمقاول','number'],
+      ['advanceRecovered','المسترد من المقدم','number'],
+      ['backchargesText','خصومات على الحساب: سطر لكل خصم بصيغة وصف | مبلغ | نوع (خامات/غرامة/إصلاح/أخرى)','textarea?'],
+      ['paid','المدفوع للمقاول حتى الآن','number']]},
+    forecast:{title:'توقع تكلفة فئة',coll:'forecasts',fields:[
+      ['projectId','المشروع','project'],['category','فئة التكلفة','select',CATEGORIES],
+      ['budget','موازنة الفئة (جنيه)','number'],
+      ['costToComplete','تكلفة الإتمام اليدوية ETC (جنيه)','number'],
+      ['owner','مالك التوقع','text?'],['reason','سبب التغيير','textarea?'],
+      ['updated','تاريخ تحديث التوقع','date?']]}
   };
   var editing=null;
   function openForm(kind,id){
@@ -1348,14 +1781,21 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     var rec=id?state[cfg.coll].find(function(x){return x.id===id;}):{};
     if(!id&&kind!=='project'&&!state.projects.length){toast('أضف مشروعًا أولًا قبل إضافة أي بند أو مستخلص أو تكلفة.');return;}
     $('dlgTitle').textContent=(id?'تعديل ':'إضافة ')+cfg.title;
-    $('dlgSub').textContent='كل الأرقام بالجنيه. مبلغ الاحتفاظ والصافي والمبلغ المستحق تحسب من نسبة احتفاظ المشروع، والمستخلص المسودة أو المقدم لا يدخل في المبلغ المفوتر قبل اعتماده.';
+    $('dlgSub').textContent=kind==='subcontract'
+      ?'كل الأرقام بالجنيه وتراكمية حتى اليوم. المحتجز الإجمالي هو الأقل من النسبة في المعتمد والسقف إن وجد، والمستحق الحالي يحسب تلقائيا وفحص العقد صفر.'
+      :kind==='forecast'
+      ?'الملتزم والفعلي يأتيان من سجلات التكلفة، وEAC = الفعلي + تكلفة الإتمام. سجل مالك التوقع وسبب التغيير وتاريخ التحديث حتى لا يظهر علم توقع قديم.'
+      :'كل الأرقام بالجنيه. مبلغ الاحتفاظ والصافي والمبلغ المستحق تحسب من نسبة احتفاظ المشروع، والمستخلص المسودة أو المقدم لا يدخل في المبلغ المفوتر قبل اعتماده.';
     $('dlgFields').innerHTML=cfg.fields.map(function(fd){
       var key=fd[0],label=fd[1],type=fd[2],val=rec[key]==null?'':rec[key];
+      if(key==='backchargesText')val=backchargesText(rec.backcharges||[]);
       var input;
       if(type==='project')input='<select name="'+key+'" required>'+state.projects.map(function(p){
         return '<option value="'+esc(p.id)+'"'+(p.id===val?' selected':'')+'>'+esc(p.code+' — '+p.name)+'</option>';}).join('')+'</select>';
       else if(type==='select')input='<select name="'+key+'">'+fd[3].map(function(o){
         return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+      else if(type.indexOf('textarea')===0){
+        input='<textarea name="'+key+'" rows="4" placeholder="وصف | مبلغ | نوع">'+esc(val)+'</textarea>';}
       else{var opt=type.slice(-1)==='?',bt=opt?type.slice(0,-1):type;
         input='<input name="'+key+'" type="'+bt+'" value="'+esc(val)+'" '+
         (bt==='number'?'min="0" step="any" inputmode="decimal"':'')+(opt?'':' required')+'>';}
@@ -1366,7 +1806,10 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     ev.preventDefault();if(!editing)return;
     var cfg=FORMS[editing.kind],fd=new FormData($('dlgForm')),rec={};
     cfg.fields.forEach(function(f){var v=fd.get(f[0]);
-      rec[f[0]]=f[2]==='number'?num(v):String(v||'').trim();});
+      if(f[0]==='backchargesText')rec.backcharges=parseBackcharges(String(v||''));
+      else if(f[2]==='number')rec[f[0]]=num(v);
+      else if(f[2]==='number?')rec[f[0]]=(String(v||'').trim()===''?null:num(v));
+      else rec[f[0]]=String(v||'').trim();});
     var entity=FORMS[editing.kind].coll;
     if(editing.kind==='cert'&&editing.id){
       var oldCert=state.certs.find(function(x){return x.id===editing.id;});
@@ -1399,13 +1842,15 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
       var drow=state[FORMS[kind].coll].find(function(x){return x.id===id;});
       if(drow&&(kind==='cert'||kind==='cost')&&isMonthLocked(state.lockedMonths,String(drow.date).slice(0,7))){
         ioMsg('شهر '+fmtMonth(String(drow.date).slice(0,7))+' مقفل، فك القفل قبل الحذف.',true);return;}
-      var msg=kind==='project'?'حذف المشروع سيحذف معه بنود مقايسته ومستخلصاته وتكاليفه. هل تريد المتابعة؟':'هل تريد حذف هذا السجل نهائيًا؟';
+      var msg=kind==='project'?'حذف المشروع سيحذف معه بنود مقايسته ومستخلصاته وتكاليفه وعقود الباطن وتوقعات الفئات. هل تريد المتابعة؟':'هل تريد حذف هذا السجل نهائيًا؟';
       if(!confirm(msg))return;
       var coll=FORMS[kind].coll;
       state[coll]=state[coll].filter(function(x){return x.id!==id;});
       if(kind==='project'){state.boq=state.boq.filter(function(x){return x.projectId!==id;});
         state.certs=state.certs.filter(function(x){return x.projectId!==id;});
-        state.costs=state.costs.filter(function(x){return x.projectId!==id;});}
+        state.costs=state.costs.filter(function(x){return x.projectId!==id;});
+        state.subcontracts=(state.subcontracts||[]).filter(function(x){return x.projectId!==id;});
+        state.forecasts=(state.forecasts||[]).filter(function(x){return x.projectId!==id;});}
       save();refreshProjectFilter();render();toast('تم الحذف.');}
   });
   ['fSearch','fProject','fStatus','fCategory','fCertStatus'].forEach(function(id){
@@ -1529,7 +1974,7 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
         return rows;});}));});}
   function showImportPreview(result,fileName){
     pendingImport=result;
-    var labels={projects:'مشاريع',boq:'بنود المقايسة',certs:'مستخلصات',costs:'تكاليف'};
+    var labels={projects:'مشاريع',boq:'بنود المقايسة',certs:'مستخلصات',costs:'تكاليف',subcontracts:'عقود باطن',forecasts:'توقعات فئات'};
     var counts=ENTITIES.filter(function(e){return result.found[e];})
       .map(function(e){return labels[e]+': '+result[e].length;}).join(' · ')||'لا توجد صفوف صالحة للاستيراد';
     var total=ENTITIES.reduce(function(a,e){return a+result[e].length;},0);
@@ -1581,7 +2026,7 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     btn.addEventListener('click',function(){
       var kind=btn.getAttribute('data-report'),f=filters(),asOf=$('asOf').value||todayStr();
       var res=computeAll(state,method,asOf,function(p){return projectPass(p,f);});
-      var html='<h2>معمار MI\'MAR v3 — حتى '+esc(asOf)+'</h2>';
+      var html='<h2>معمار MI\'MAR v4 — حتى '+esc(asOf)+'</h2>';
       if(kind==='wip'){
         html+='<h3>الأعمال التي لم تفوتر بعد (WIP) والفوترة الزائدة والهامش المتوقع</h3>'+reportTable(
           ['المشروع','إجمالي العقد','الإيراد المكتسب','المبلغ المفوتر بمستخلصات معتمدة','لم يعتمد بعد','أعمال لم تفوتر بعد (WIP)','فوترة زائدة','التكلفة النهائية المتوقعة','الهامش المتوقع'],
@@ -1619,6 +2064,36 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
             '</td><td class="num">'+fmt(cc.retentionHeld)+'</td><td class="num">'+fmt(cc.diff)+'</td></tr>');});
         html+='<h3>جدول القيم وفحص المحصل والمستحق والاحتفاظ</h3>'+reportTable(
           ['المشروع','قيمة البنود في الجدول','إجمالي العقد وأوامر التغيير المعتمدة','فرق الجدول عن إجمالي العقد','الإيراد المكتسب','مواد موجودة بالموقع','المتبقي لإتمام البند','المبلغ المفوتر','محصل','المبلغ المستحق','مبلغ الاحتفاظ المحتجز','فرق فحص التحصيل'],rows3);
+      }else if(kind==='sub'){
+        var subList=(state.subcontracts||[]).filter(function(x){
+          return res.rows.some(function(r){return r.project.id===x.projectId;});});
+        html+='<h3>عقود مقاولي الباطن</h3>'+reportTable(
+          ['المشروع','الكود','مقاول الباطن','قيمة العقد','معتمد','مطالبة','فجوة المطالبة','المحتجز الإجمالي','المحتجَز','مسترد مقدم','خصومات على الحساب','صافي تراكمي','مدفوع','مستحق حالي','متبقي','فرق فحص'],
+          subList.map(function(x){var m=subMath(x);
+            return '<tr><td>'+esc(projectName(x.projectId))+'</td><td>'+esc(x.code)+
+            '</td><td>'+esc(x.subcontractor)+'</td><td class="num">'+fmt(m.contract)+
+            '</td><td class="num">'+fmt(m.approved)+'</td><td class="num">'+fmt(m.claimed)+
+            '</td><td class="num">'+sfmt(m.claimGap)+'</td><td class="num">'+fmt(m.retentionTotal)+
+            '</td><td class="num">'+fmt(m.retentionHeld)+'</td><td class="num">'+fmt(m.advanceRecovered)+
+            '</td><td class="num">'+fmt(m.backTotal)+'</td><td class="num">'+fmt(m.netCumulative)+
+            '</td><td class="num">'+fmt(m.paid)+'</td><td class="num">'+fmt(m.dueNow)+
+            '</td><td class="num">'+fmt(m.remaining)+'</td><td class="num">'+fmt(m.checkDiff)+'</td></tr>';}));
+      }else if(kind==='forecast'){
+        var fcP=categoryForecast(state,asOf,function(p){return projectPass(p,f);});
+        html+='<h3>توقع التكلفة حسب فئة التكلفة</h3>'+reportTable(
+          ['المشروع','الفئة','الموازنة','الملتزم','الفعلي','التزام مفتوح','تكلفة الإتمام','EAC','الفرق','المالك','سبب التغيير','التحديث','أعلام'],
+          fcP.rows.map(function(r){
+            return '<tr><td>'+esc(projectName(r.project.id))+'</td><td>'+esc(r.category)+
+            '</td><td class="num">'+fmt(r.budget)+'</td><td class="num">'+fmt(r.committed)+
+            '</td><td class="num">'+fmt(r.actual)+'</td><td class="num">'+fmt(r.openCommitment)+
+            '</td><td class="num">'+fmt(r.etc)+'</td><td class="num">'+fmt(r.eac)+
+            '</td><td class="num">'+sfmt(r.variance)+'</td><td>'+esc(r.owner)+
+            '</td><td>'+esc(r.reason)+'</td><td>'+esc(fmtDate(r.updated||'—'))+
+            '</td><td>'+esc(r.flags.join('؛ '))+'</td></tr>';})
+          .concat(fcP.summary.map(function(sm){
+            return '<tr><td colspan="7"><b>ملخص '+esc(sm.project.code)+'</b> فئات '+sm.count+
+            '/5 · EAC مشروع '+fmt(sm.projectEac)+' · فرق معلن '+sfmt(sm.diff)+
+            '</td><td class="num"><b>'+fmt(sm.catEac)+'</b></td><td colspan="5"></td></tr>';})));
       }else{
         html+='<h3>المبالغ الملتزم بها مقابل التكلفة الفعلية مقابل موازنة تكلفة المقايسة</h3>'+reportTable(
           ['المشروع','موازنة تكلفة المقايسة','المبلغ الملتزم به','التكلفة الفعلية','الالتزام المتبقي','المبلغ الملتزم به ناقص موازنة تكلفة المقايسة','الهامش المتوقع'],
@@ -1640,6 +2115,17 @@ if(typeof document!=='undefined'&&document.getElementById('kpis')){
     if(typed===null||typed.trim()!=='مسح'){ioMsg('تم إلغاء المسح، ولم يحذف أي شيء.');return;}
     state=emptyState();save();refreshProjectFilter();render();
     ioMsg('تم مسح كل البيانات. التطبيق فارغ وجاهز لبياناتك.');});
+  var themeBtn=$('btnTheme');
+  function applyTheme(dark){
+    document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+    themeBtn.textContent=dark?'الوضع الفاتح':'الوضع الداكن';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    try{localStorage.setItem('mimar-theme',dark?'dark':'light');}catch(e){}}
+  var savedTheme=null;
+  try{savedTheme=localStorage.getItem('mimar-theme');}catch(e){}
+  applyTheme(savedTheme==='dark');
+  themeBtn.addEventListener('click',function(){
+    applyTheme(document.documentElement.getAttribute('data-theme')!=='dark');});
   refreshProjectFilter();render();
 }
 </script>

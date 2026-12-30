@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build construction-job-costing.xlsx — معمار MI'MAR v3 (27/12/2026, SAMPLE data).
+"""Build construction-job-costing.xlsx — معمار MI'MAR v4 (30/12/2026, SAMPLE data).
 
 Reads sample-data.csv beside this script (the same unified CSV the web app
-exports/imports) and writes an 9-sheet Arabic RTL workbook:
+exports/imports) and writes a 12-sheet workbook (Home first, Guide last, English Subcontracts
+and Category-Forecast sheets, Arabic RTL project sheets):
 yellow = input, blue = live formula. No macros, no external links.
 
 Usage: python3 build_workbook.py [output.xlsx]
@@ -42,7 +43,7 @@ CATEGORIES = ["مواد", "عمالة", "معدات", "مقاولو باطن", "
 def load_csv(path):
     with open(path, encoding="utf-8-sig", newline="") as fh:
         rows = list(csv.DictReader(fh))
-    data = {"project": [], "boq": [], "certificate": [], "cost": []}
+    data = {"project": [], "boq": [], "certificate": [], "cost": [], "subcontract": [], "forecast": []}
     for r in rows:
         if r["record_type"] in data:
             data[r["record_type"]].append(r)
@@ -71,7 +72,7 @@ def pdate(v):
         return None
 
 
-def setup(ws, title, subtitle, widths, landscape=True, freeze="A5", repeat="1:4"):
+def setup(ws, title, subtitle, widths, landscape=True, freeze="A5", repeat="1:4", back_at="A3"):
     ws.sheet_view.rightToLeft = True
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_setup.orientation = "landscape" if landscape else "portrait"
@@ -94,6 +95,11 @@ def setup(ws, title, subtitle, widths, landscape=True, freeze="A5", repeat="1:4"
         ws.column_dimensions[get_column_letter(i)].width = w
     if freeze:
         ws.freeze_panes = freeze
+    if back_at:
+        c = ws[back_at]
+        c.value = "← Home"
+        c.hyperlink = "#Home!A1"
+        c.font = Font(name="Calibri", bold=True, color="1B7F8E", underline="single")
     return ws
 
 
@@ -126,9 +132,58 @@ def build(out_path):
     code_by_id = {p["id"]: p["code"] for p in data["project"]}
     wb = Workbook()
 
-    # ---------- 1) شرح ----------
+    # ---------- 1) Home ----------
     ws = wb.active
-    ws.title = "شرح"
+    ws.title = "Home"
+    setup(ws, "MI'MAR v4 — Construction Job Costing (30/12/2026)",
+          "SAMPLE data only, fictional. Yellow = input, blue = live formula. "
+          "Start here, use the sheet links, and return with the Home link on every sheet.",
+          [34, 78, 24], landscape=False, freeze=None, repeat="1:2", back_at=None)
+    ws.sheet_view.rightToLeft = False
+    header(ws, 4, ["Sheet", "Purpose", "Go"])
+    home_links = [
+        ("مشاريع-عقود", "Projects and contracts, BOQ totals, billed, WIP, forecast margin"),
+        ("مقايسة-BOQ", "Bill of quantities, budget cost, earned, stored materials"),
+        ("مستخلصات", "Progress certificates, retention, advance recovery, receivable aging"),
+        ("تكاليف-التزامات", "Committed vs actual costs by category"),
+        ("لوحة-مؤشرات", "Dashboard KPIs, earned-revenue method, zero checks, charts"),
+        ("ذمم-واحتفاظ", "Receivables, retention and client advances by project"),
+        ("جدول-استرداد-الدفعة-المقدمة", "Client advance recovery schedule"),
+        ("جدول-القيم-وفحص", "Schedule of values and collected/due/retention check"),
+        ("Subcontracts", "Subcontract register: approved vs claimed, retention cap, backcharges, due now, zero check"),
+        ("Category-Forecast", "Cost-to-complete forecast by category: budget, committed, actual, ETC, EAC, variance, flags"),
+        ("Guide", "Guide: purpose, calculation logic, assumptions, new period"),
+    ]
+    for j, (sheet, purpose) in enumerate(home_links):
+        row = 5 + j
+        put(ws, row, 1, sheet, "f")
+        put(ws, row, 2, purpose, "f")
+        c = put(ws, row, 3, "Open →", "f")
+        c.hyperlink = f"#{sheet}!A1"
+        c.font = Font(name="Calibri", bold=True, color="1B7F8E", underline="single")
+    kr = 5 + len(home_links) + 1
+    header(ws, kr, ["Key figure (SAMPLE)", "Value", "Source"])
+    home_kpis = [
+        ("Total contracts incl. variations", "='لوحة-مؤشرات'!B6", "Dashboard"),
+        ("Earned revenue (selected method)", "='لوحة-مؤشرات'!B9", "Dashboard"),
+        ("Receivable from certificates", "='لوحة-مؤشرات'!B15", "Dashboard"),
+        ("Forecast margin at completion", "='لوحة-مؤشرات'!B25", "Dashboard"),
+        ("Subcontract due now", "=SUM(Subcontracts!Y5:Y20)", "Subcontracts"),
+        ("Subcontract retention held", "=SUM(Subcontracts!N5:N20)", "Subcontracts"),
+        ("Subcontract claim gap (claimed - approved)", "=SUM(Subcontracts!I5:I20)", "Subcontracts"),
+        ("Subcontract zero-check difference", "=Subcontracts!AA21", "Subcontracts"),
+        ("Category forecast EAC (recorded categories)", "='Category-Forecast'!H45", "Category-Forecast"),
+        ("Category forecast declared difference", "='Category-Forecast'!D64", "Category-Forecast"),
+    ]
+    for j, (label, formula, source) in enumerate(home_kpis):
+        row = kr + 1 + j
+        put(ws, row, 1, label, "f")
+        put(ws, row, 2, formula, "f", MONEY)
+        put(ws, row, 3, source, "f")
+    ws.auto_filter.ref = None
+
+    # ---------- 2) Guide (شرح, moved last before saving) ----------
+    ws = wb.create_sheet("شرح")
     setup(ws, "معمار MI'MAR — دفتر تكاليف المقاولات والمستخلصات",
           "بيانات تجريبية (SAMPLE) خيالية بالكامل لعرض مهارات المحاسبة والتعلم. الأصفر للإدخال، والأزرق للمعادلات الحية",
           [34, 110], landscape=False, freeze=None, repeat="1:2")
@@ -143,6 +198,7 @@ def build(out_path):
         ("الصفوف الاحتياطية", "في كل ورقة إدخال صفوف فارغة مهيأة بالمعادلات، فاملأ الخلايا الصفراء فقط وستتغير المؤشرات الرئيسية مباشرة. ولا تكتب فوق الخلايا الزرقاء."),
         ("فترة جديدة", "انسخ الملف، ثم امسح قيم الخلايا الصفراء فقط في أوراق الإدخال وابدأ من جديد، وستبقى المعادلات كما هي."),
         ("حدود الأداة", "مشروع لعرض مهارات المحاسبة والتعلم ببيانات خيالية موسومة SAMPLE. ولا يقدم استشارة قانونية أو تعاقدية، ولا يغني عن مراجعة مختص قبل أي قرار."),
+        ("الإصدار v4 30/12/2026", "سجل عقود مقاولي الباطن في ورقة Subcontracts: معتمد تراكمي ومطالبة وفجوة مطالبة ومحتجز بسقف اختياري وخصومات على الحساب بأنواعها ومستحق حالي وفحص صفر لكل عقد. وتوقع تكلفة الإتمام حسب الفئة في ورقة Category-Forecast: موازنة وملتزم وفعلي وتكلفة إتمام يدوية وEAC وفرق بعلامة ومالك توقع وسبب تغيير وتاريخ تحديث وأعلام، وفرق مجموع الفئات عن EAC المشروع معلن في ملخص الورقة ولا يخفى. وورقة Home أولا وGuide أخيرا مع روابط رجوع."),
         ("الإصدار v3 27/12/2026", "جدول قيم بنود المقايسة يوضح قيمة المواد الموجودة بالموقع والمبلغ المتبقي لإتمام كل بند والفرق عن إجمالي العقد، وفحص المبلغ المحصل والمستحق والاحتفاظ لكل مشروع في ورقة جدول-القيم-وفحص. والمواد الموجودة بالموقع لا تضاف إلى الإيراد المكتسب."),
         ("الإصدار v2 27/12/2026", "دورة المستخلص: مسودة، ثم مقدم، ثم معتمد، ثم مصدق، ثم مدفوع، والمستخلص المسودة أو المقدم لم يعتمد بعد فلا يدخل في المبلغ المفوتر. مع أوامر التغيير المعتمدة، ومبلغ الاحتفاظ المفرج عنه، وجدول استرداد الدفعة المقدمة، وقفل الشهر في تطبيق الويب. ويبدأ التطبيق فارغا لبياناتك الفعلية، والبيانات التجريبية (SAMPLE) اختيارية ومعلنة."),
         ("الإعداد", "أحمد عزت أحمد — محاسب. العرض التجريبي: https://ahmedezzat72.github.io/construction-job-costing/"),
@@ -351,7 +407,7 @@ def build(out_path):
     ws = wb.create_sheet("لوحة-مؤشرات")
     setup(ws, "لوحة المؤشرات الرئيسية وفحوصات المطابقة — SAMPLE",
           "غير طريقة حساب الإيراد المكتسب وتاريخ حساب أعمار المبالغ المستحقة في الخلايا الصفراء، وستتغير كل الأرقام مباشرة",
-          [44, 24, 44, 24, 20, 20, 20], freeze=None, repeat="1:2")
+          [44, 24, 44, 24, 20, 20, 20], freeze=None, repeat="1:2", back_at="F3")
     put(ws, 3, 1, "طريقة حساب الإيراد المكتسب", "in")
     ws.cell(row=3, column=1).font = BOLD
     put(ws, 3, 2, METHODS[0], "in")
@@ -412,6 +468,10 @@ def build(out_path):
          f"=SUM({P}!P5:P20)-SUM({P}!U5:U20)-SUM({P}!V5:V20)-SUM({P}!Q5:Q20)-SUM({P}!R5:R20)-SUMIFS(مستخلصات!H5:H36,مستخلصات!P5:P36,\"<>مسودة\",مستخلصات!P5:P36,\"<>مقدم\")"),
         ("جدول القيم: قيمة البنود − الإيراد المكتسب من المقايسة − المتبقي لإتمام البنود",
          "=SUM('مقايسة-BOQ'!G5:G44)-SUM('مقايسة-BOQ'!K5:K44)-SUM('مقايسة-BOQ'!M5:M44)"),
+        ("عقود الباطن: المعتمد − المدفوع − المستحق الحالي − المحتجز الإجمالي − مسترد المقدم − الخصومات على الحساب",
+         "=Subcontracts!AA21"),
+        ("توقع الفئات المعلن: مجموع EAC الفئات المسجلة − EAC المشاريع التي لها توقع فئات (فرق معلن لا يخفى)",
+         "='Category-Forecast'!D64"),
     ]
     for j, (label, formula) in enumerate(checks):
         put(ws, r0 + j, 3, label, "f")
@@ -549,12 +609,161 @@ def build(out_path):
             put(ws, i, col, guard("A", i, f"'مقايسة-BOQ'!{bcol}{b}"), "f", MONEY)
         put(ws, i, 4, guard("A", i, f"'مقايسة-BOQ'!J{b}"), "f", PCT)
 
+    # ---------- 10) Subcontracts (English) ----------
+    import json as _json
+    ws = wb.create_sheet("Subcontracts")
+    setup(ws, "Subcontract Register — SAMPLE",
+          "Approved cumulative vs claimed cumulative, retention with optional cap, "
+          "advance recovery, detailed backcharges, paid and due now. Zero check per contract: "
+          "approved = paid + due now + retention total + advance recovered + backcharges.",
+          [13, 12, 30, 30, 11, 16, 16, 16, 16, 11, 16, 16, 16, 16, 14, 16, 16,
+           15, 15, 15, 15, 16, 17, 16, 16, 16, 15, 42])
+    ws.sheet_view.rightToLeft = False
+    header(ws, 4, ["Project", "Code", "Subcontractor", "Scope", "Status", "Contract value",
+                   "Approved cumulative", "Claimed cumulative", "Claim gap", "Retention %",
+                   "Retention cap (optional)", "Retention total", "Retention released",
+                   "Retention held", "Expected release date", "Advance paid",
+                   "Advance recovered", "Backcharges: materials", "Backcharges: penalty",
+                   "Backcharges: repair", "Backcharges: other", "Backcharges total",
+                   "Net cumulative due", "Paid", "Due now", "Remaining contract",
+                   "Zero check", "Backcharge detail"])
+    dv = DataValidation(type="list", formula1='"جارٍ,مكتمل,متوقف"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add("E5:E20")
+    dv_pct = DataValidation(type="decimal", operator="between", formula1="0", formula2="1",
+                            allow_blank=True, showErrorMessage=True,
+                            errorTitle="Retention %", error="Enter a percentage between 0% and 100%.")
+    ws.add_data_validation(dv_pct)
+    dv_pct.add("J5:J20")
+    type_cols = {"خامات": 18, "غرامة": 19, "إصلاح": 20, "أخرى": 21}
+    for i in range(5, 21):
+        x = data["subcontract"][i - 5] if i - 5 < len(data["subcontract"]) else None
+        back = []
+        if x:
+            try:
+                back = _json.loads(x.get("backcharges_json") or "[]")
+            except ValueError:
+                back = []
+        by_type = {18: 0, 19: 0, 20: 0, 21: 0}
+        for b in back:
+            by_type[type_cols.get(b.get("type"), 21)] += fnum(b.get("amount"))
+        detail = "; ".join(f"{b.get('description','')} | {fnum(b.get('amount')):,.0f} | {b.get('type','')}"
+                           for b in back)
+        inputs = {
+            1: code_by_id.get(x["project_id"], "") if x else None,
+            2: x["code"] if x else None, 3: x.get("subcontractor") if x else None,
+            4: x.get("scope") if x else None, 5: x.get("status") if x else None,
+            6: fnum(x.get("contract_value")) if x else None,
+            7: fnum(x.get("approved_cumulative")) if x else None,
+            8: fnum(x.get("claimed_cumulative")) if x else None,
+            10: fnum(x.get("retention_pct")) / 100 if x else None,
+            11: (fnum(x.get("retention_cap")) if x and str(x.get("retention_cap") or "").strip() else None),
+            13: fnum(x.get("retention_released")) if x else None,
+            15: pdate(x.get("retention_release_date")) if x else None,
+            16: fnum(x.get("advance_paid")) if x else None,
+            17: fnum(x.get("advance_recovered")) if x else None,
+            18: by_type[18] if x else None, 19: by_type[19] if x else None,
+            20: by_type[20] if x else None, 21: by_type[21] if x else None,
+            24: fnum(x.get("paid")) if x else None,
+            28: detail if x else None}
+        for col, v in inputs.items():
+            fmt = DATEFMT if col == 15 else (PCT if col == 10 else
+                  (MONEY if col in (6, 7, 8, 11, 13, 16, 17, 18, 19, 20, 21, 24) else None))
+            put(ws, i, col, v, "in", fmt)
+        F = {9: f"$H{i}-$G{i}",
+             12: f'ROUND(IF($K{i}="",$J{i}*$G{i},MIN($J{i}*$G{i},$K{i})),2)',
+             14: f"$L{i}-$M{i}", 22: f"SUM($R{i}:$U{i})",
+             23: f"$G{i}-$L{i}-$Q{i}-$V{i}", 25: f"$W{i}-$X{i}",
+             26: f"$F{i}-$G{i}", 27: f"$G{i}-($X{i}+$Y{i}+$L{i}+$Q{i}+$V{i})"}
+        for col, formula in F.items():
+            put(ws, i, col, guard("A", i, formula), "f", MONEY)
+    put(ws, 21, 1, "Total", "f")
+    ws.cell(row=21, column=1).font = BOLD
+    for col in (6, 7, 8, 9, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27):
+        L = get_column_letter(col)
+        put(ws, 21, col, f"=SUM({L}5:{L}20)", "f", MONEY)
+    ws.conditional_formatting.add("AA5:AA21",
+        CellIsRule(operator="notBetween", formula=["-0.005", "0.005"],
+                   fill=PatternFill("solid", fgColor="F8CBAD"), font=Font(color="7C2716", bold=True)))
+    ws.conditional_formatting.add("I5:I20",
+        CellIsRule(operator="greaterThan", formula=["0"],
+                   fill=PatternFill("solid", fgColor="FFF2CC")))
+
+    # ---------- 11) Category-Forecast (English) ----------
+    ws = wb.create_sheet("Category-Forecast")
+    setup(ws, "Cost Forecast by Category — SAMPLE",
+          "Budget is entered per category (BOQ budget is project-level, shown in the summary). "
+          "Committed and actual come from cost records. EAC = actual + cost to complete. "
+          "Variance = budget - EAC, signed. The summary declares any difference between "
+          "recorded category EAC and project EAC; it is never hidden.",
+          [13, 16, 17, 17, 17, 17, 17, 17, 18, 24, 34, 14, 52])
+    ws.sheet_view.rightToLeft = False
+    header(ws, 4, ["Project", "Category", "Budget", "Committed", "Actual",
+                   "Open commitment", "Cost to complete (ETC)", "EAC",
+                   "Variance (budget - EAC)", "Forecast owner", "Reason for change",
+                   "Updated", "Flags"])
+    dv = DataValidation(type="list", formula1='"' + ",".join(CATEGORIES) + '"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add("B5:B44")
+    for i in range(5, 45):
+        x = data["forecast"][i - 5] if i - 5 < len(data["forecast"]) else None
+        inputs = {1: code_by_id.get(x["project_id"], "") if x else None,
+                  2: x.get("category") if x else None,
+                  3: fnum(x.get("forecast_budget")) if x else None,
+                  7: fnum(x.get("cost_to_complete")) if x else None,
+                  10: x.get("forecast_owner") if x else None,
+                  11: x.get("forecast_reason") if x else None,
+                  12: pdate(x.get("forecast_updated")) if x else None}
+        for col, v in inputs.items():
+            fmt = DATEFMT if col == 12 else (MONEY if col in (3, 7) else None)
+            put(ws, i, col, v, "in", fmt)
+        F = {4: f"SUMIFS('تكاليف-التزامات'!$F$5:$F$64,'تكاليف-التزامات'!$A$5:$A$64,$A{i},'تكاليف-التزامات'!$C$5:$C$64,$B{i})",
+             5: f"SUMIFS('تكاليف-التزامات'!$G$5:$G$64,'تكاليف-التزامات'!$A$5:$A$64,$A{i},'تكاليف-التزامات'!$C$5:$C$64,$B{i})",
+             6: f"MAX($D{i}-$E{i},0)", 8: f"$E{i}+$G{i}", 9: f"$C{i}-$H{i}",
+             13: (f'TRIM(IF($G{i}<$F{i},"ETC below open commitment. ","")'
+                  f'&IF(AND($C{i}>0,$D{i}>$C{i}),"Committed above budget. ","")'
+                  f'&IF(OR($L{i}="",\'لوحة-مؤشرات\'!$B$4-$L{i}>35),"Stale forecast (over 35 days or no date). ","")'
+                  f'&IF(OR($J{i}="",$K{i}=""),"Missing owner or reason.",""))')}
+        for col, formula in F.items():
+            put(ws, i, col, guard("A", i, formula), "f", MONEY if col != 13 else None)
+    put(ws, 45, 1, "Total", "f")
+    ws.cell(row=45, column=1).font = BOLD
+    for col in range(3, 10):
+        L = get_column_letter(col)
+        put(ws, 45, col, f"=SUM({L}5:{L}44)", "f", MONEY)
+    ws.conditional_formatting.add("I5:I44",
+        CellIsRule(operator="lessThan", formula=["0"],
+                   fill=PatternFill("solid", fgColor="FCE4D6")))
+    header(ws, 47, ["Project", "Category EAC (recorded)", "Project EAC (actual + project ETC)",
+                    "Declared difference", "Forecast rows"])
+    for i in range(48, 64):
+        pr = i - 43  # project sheet row 5..20
+        put(ws, i, 1, f'=IF({P}!A{pr}="","",{P}!A{pr})', "f")
+        put(ws, i, 2, guard("A", i, f"SUMIFS($H$5:$H$44,$A$5:$A$44,$A{i})"), "f", MONEY)
+        put(ws, i, 3, guard("A", i, f"{P}!Z{pr}"), "f", MONEY)
+        put(ws, i, 4, guard("A", i, f"IF($E{i}=0,0,$B{i}-$C{i})"), "f", MONEY)
+        put(ws, i, 5, guard("A", i, f"COUNTIF($A$5:$A$44,$A{i})"), "f", MONEY0)
+    put(ws, 64, 1, "Total (projects with forecast)", "f")
+    ws.cell(row=64, column=1).font = BOLD
+    for col in (2, 3, 4, 5):
+        L = get_column_letter(col)
+        put(ws, 64, col, f"=SUM({L}48:{L}63)", "f", MONEY if col < 5 else MONEY0)
+    ws.conditional_formatting.add("D48:D64",
+        CellIsRule(operator="notBetween", formula=["-0.005", "0.005"],
+                   fill=PatternFill("solid", fgColor="FFF2CC")))
+    ws.auto_filter.ref = "A4:M4"
+
+    # Guide last
+    guide = wb["شرح"]
+    guide.title = "Guide"
+    wb.move_sheet("Guide", offset=len(wb.sheetnames) - 1 - wb.sheetnames.index("Guide"))
+
     wb.properties.creator = "Ahmed Ezzat Ahmed"
     wb.properties.title = "معمار MI'MAR — Construction Job Costing (SAMPLE)"
-    wb.properties.description = ("Arabic RTL construction job-costing workbook: BOQ budget, "
+    wb.properties.description = ("Construction job-costing workbook v4: Home, BOQ budget, "
                                  "progress billings, retention, advances, لم يفوتر بعد (WIP), over/under billing. "
                                  "Fictional SAMPLE data.")
-    wb.active = wb["لوحة-مؤشرات"]
+    wb.active = wb["Home"]
     wb.save(out_path)
     print(f"Wrote {out_path} ({len(wb.sheetnames)} sheets: {', '.join(wb.sheetnames)})")
 
